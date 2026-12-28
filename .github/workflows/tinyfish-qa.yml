@@ -1,0 +1,41 @@
+name: TinyFish - AI browser quality audit
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "29 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tinyfish-browser-audit
+  cancel-in-progress: true
+
+jobs:
+  browser-audit:
+    name: Weekly read-only AI browser audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Run TinyFish browser agent
+        env:
+          TINYFISH_API_KEY: ${{ secrets.TINYFISH_API_KEY }}
+          SITE_URL: https://darshan13302.github.io/GoBharatKannada/
+        run: node scripts/tinyfish-audit.mjs
+
+      - name: Upload TinyFish audit report
+        if: always() && hashFiles('tinyfish-audit-result.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: tinyfish-browser-audit
+          path: tinyfish-audit-result.json
+          retention-days: 30
