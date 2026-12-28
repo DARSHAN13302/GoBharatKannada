@@ -20,7 +20,7 @@ Official website for the GoBharat Kannada YouTube channel:
 
 1. Open this repository's **Settings → Pages**.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Open the **Actions** tab and run **Refresh videos and deploy website**, or push a commit to `main`.
+3. Open the **Actions** tab and run **Refresh videos, validate and deploy website**, or push a commit to `main`.
 4. After the workflow succeeds, open:
    https://darshan13302.github.io/GoBharatKannada/
 
@@ -28,7 +28,7 @@ The first deployment requires the Pages source to be set to **GitHub Actions**. 
 
 ## How automatic video updates work
 
-The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. A scheduled workflow rebuilds and redeploys the site every six hours. You can also start it manually from **Actions → Refresh videos and deploy website → Run workflow**.
+The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. A scheduled workflow rebuilds and redeploys the site every six hours. You can also start it manually from **Actions → Refresh videos, validate and deploy website → Run workflow**.
 
 If YouTube temporarily makes the feed unavailable, the script preserves the last video list and allows the website deployment to continue.
 
@@ -54,17 +54,84 @@ node scripts/update-videos.mjs
 
 ```text
 .
-├── .github/workflows/pages.yml
+├── .github/
+│   ├── dependabot.yml
+│   ├── pull_request_template.md
+│   └── workflows/
+│       ├── ci.yml
+│       ├── codeql.yml
+│       ├── e2e.yml
+│       ├── pages.yml
+│       ├── sre-monitor.yml
+│       └── tinyfish-qa.yml
 ├── assets/
 │   ├── app.js
 │   └── styles.css
 ├── data/videos.json
-├── scripts/update-videos.mjs
+├── scripts/
+│   ├── sre-smoke-check.mjs
+│   ├── tinyfish-audit.mjs
+│   └── update-videos.mjs
+├── tests/
+│   ├── site.test.mjs
+│   └── site.e2e.spec.mjs
+├── playwright.config.mjs
+├── package.json
+├── SECURITY.md
 ├── favicon.svg
 ├── index.html
 ├── robots.txt
 └── sitemap.xml
 ```
+
+## Engineering quality gates and operations
+
+The repository now includes repeatable development, test, security and operations workflows:
+
+| Workflow | Purpose | Trigger |
+|---|---|---|
+| `.github/workflows/ci.yml` | JavaScript syntax, regression tests, JSON and build-artifact checks | Push, pull request, manual |
+| `.github/workflows/e2e.yml` | Playwright browser checks on desktop Chromium and mobile emulation | Push, pull request, weekdays, manual |
+| `.github/workflows/codeql.yml` | CodeQL security analysis of JavaScript and GitHub Actions | Push, pull request, weekly, manual |
+| `.github/workflows/pages.yml` | RSS refresh, validation, GitHub Pages deployment and production smoke checks | Push, every six hours, manual |
+| `.github/workflows/sre-monitor.yml` | Production endpoint and content health checks after successful deployments | Successful deployment, manual |
+| `.github/workflows/tinyfish-qa.yml` | Weekly read-only AI browser audit using TinyFish | Weekly, manual |
+| `.github/dependabot.yml` | Weekly dependency and GitHub Actions update pull requests | Weekly |
+
+### TinyFish AI browser QA
+
+The TinyFish workflow performs a read-only check of the public production website. It verifies visible content, key navigation, video-gallery behavior, the Subscribe and Live destination URLs, and common responsive/accessibility issues. The agent must not sign in, upload, publish, subscribe, change settings, or modify any account.
+
+To enable the GitHub Actions integration:
+
+1. Create a TinyFish API key at https://agent.tinyfish.ai/api-keys.
+2. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+3. Name the secret `TINYFISH_API_KEY` and paste the key value.
+4. Run **Actions → TinyFish - AI browser quality audit → Run workflow** to test it, or let its weekly schedule run.
+
+The TinyFish connection inside ChatGPT and the API key used by GitHub Actions are separate credentials. Never commit the key to the repository. TinyAgent usage is metered; check your TinyFish wallet/pricing before enabling recurring runs. See https://docs.tinyfish.ai/tinyagent/tutorial and https://www.tinyfish.ai/.
+
+### Pull requests and releases
+
+Use pull requests for normal changes. Wait for CI, browser tests, and CodeQL to complete before merging. Review Dependabot updates rather than merging them blindly. For production incidents, inspect the failed workflow, restore the last known-good commit or deployment, and rerun the SRE checks. Do not automate irreversible publishing/account actions without explicit owner approval.
+
+### Local validation
+
+Install Node.js 20 or newer, then run:
+
+```bash
+npm run validate
+```
+
+For browser tests, install the pinned runner and browser:
+
+```bash
+npm install --no-save --package-lock=false @playwright/test@1.66.1
+npx playwright install chromium
+npm run test:e2e
+```
+
+The automated browser workflow installs the same pinned Playwright version and Chromium in GitHub Actions.
 
 ## License
 
