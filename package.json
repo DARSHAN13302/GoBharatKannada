@@ -1,0 +1,15 @@
+{
+  "name": "gobharat-kannada",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official GoBharat Kannada static website",
+  "scripts": {
+    "check": "node --check assets/app.js && node --check scripts/update-videos.mjs",
+    "test": "node --test",
+    "validate": "npm run check && npm test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
