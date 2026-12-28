@@ -1,28 +1,12 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "dist");
-const builtAt = new Date().toISOString();
+const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "unavailable";
 const branch = process.env.VERCEL_GIT_COMMIT_REF || process.env.GITHUB_REF_NAME || "main";
-let commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "";
-
-if (!/^[a-f0-9]{40}$/i.test(commit)) {
-  try {
-    commit = execFileSync("git", ["rev-parse", "HEAD"], {
-      cwd: root,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"]
-    }).trim();
-  } catch {
-    commit = "";
-  }
-}
-if (!/^[a-f0-9]{40}$/i.test(commit)) {
-  throw new Error("Could not resolve the full Git commit SHA from Vercel metadata or the checked-out repository.");
-}
+const builtAt = new Date().toISOString();
 
 await rm(output, { recursive: true, force: true });
 await mkdir(resolve(output, "assets"), { recursive: true });
