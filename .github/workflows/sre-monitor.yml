@@ -1,0 +1,34 @@
+name: SRE - production smoke monitoring
+
+on:
+  workflow_run:
+    workflows: ["Refresh videos, validate and deploy website"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-health-check
+  cancel-in-progress: true
+
+jobs:
+  health-check:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    name: Verify production routes and content
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out current production source
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Check public production endpoints
+        env:
+          SITE_URL: https://darshan13302.github.io/GoBharatKannada/
+        run: node scripts/sre-smoke-check.mjs
