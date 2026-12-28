@@ -2,7 +2,7 @@ name: SRE - production smoke monitoring
 
 on:
   workflow_run:
-    workflows: ["Refresh videos, validate and deploy website"]
+    workflows: ["Refresh YouTube feed and verify Vercel production"]
     types: [completed]
   workflow_dispatch:
   schedule:
@@ -32,5 +32,5 @@ jobs:
 
       - name: Check public production endpoints
         env:
-          SITE_URL: https://darshan13302.github.io/GoBharatKannada/
+          SITE_URL: https://go-bharat-kannada.vercel.app/
         run: node scripts/sre-smoke-check.mjs
