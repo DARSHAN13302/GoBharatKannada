@@ -7,7 +7,8 @@
   "scripts": {
     "check": "node --check assets/app.js && node --check scripts/update-videos.mjs",
     "test": "node --test",
-    "validate": "npm run check && npm test"
+    "validate": "npm run check && npm test",
+    "test:e2e": "playwright test --config=playwright.config.mjs"
   },
   "engines": {
     "node": ">=20"
