@@ -56,7 +56,7 @@ The weekly audit is read-only. It must never sign in to YouTube Studio, subscrib
 - TinyFish browser audit: weekly and manual.
 - CodeQL: on pushes, pull requests, and weekly schedule.
 - Dependabot: weekly GitHub Actions and npm update pull requests.
-- SRE smoke checks: after each successful deployment and manual dispatch.
+- - SRE smoke checks: after each successful deployment, every six hours, and manual dispatch.
 
 ## Incident response
 
