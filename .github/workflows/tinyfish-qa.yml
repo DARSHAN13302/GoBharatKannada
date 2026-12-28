@@ -4,6 +4,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "29 4 * * 1"
+  workflow_run:
+    workflows: ["Refresh videos, validate and deploy website"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -14,7 +17,8 @@ concurrency:
 
 jobs:
   browser-audit:
-    name: Weekly read-only AI browser audit
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    name: Read-only AI browser audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
