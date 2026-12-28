@@ -1,0 +1,47 @@
+name: CI - validate and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Static checks and regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Validate JavaScript syntax and project tests
+        run: |
+          npm run validate
+
+      - name: Validate JSON feed
+        run: node -e "JSON.parse(require('node:fs').readFileSync('data/videos.json', 'utf8')); console.log('Video feed JSON is valid')"
+
+      - name: Assemble static site and verify required assets
+        run: |
+          mkdir -p "$RUNNER_TEMP/gobharat-site/assets" "$RUNNER_TEMP/gobharat-site/data"
+          cp index.html favicon.svg robots.txt sitemap.xml "$RUNNER_TEMP/gobharat-site/"
+          cp assets/styles.css assets/app.js "$RUNNER_TEMP/gobharat-site/assets/"
+          cp data/videos.json "$RUNNER_TEMP/gobharat-site/data/"
+          test -s "$RUNNER_TEMP/gobharat-site/index.html"
+          test -s "$RUNNER_TEMP/gobharat-site/assets/styles.css"
+          test -s "$RUNNER_TEMP/gobharat-site/assets/app.js"
+          test -s "$RUNNER_TEMP/gobharat-site/data/videos.json"
+          echo "Static site assembly passed"
