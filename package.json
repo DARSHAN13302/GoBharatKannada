@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Official GoBharat Kannada static website",
   "scripts": {
-    "check": "node --check assets/app.js && node --check scripts/update-videos.mjs",
+    "check": "node --check assets/app.js && node --check scripts/update-videos.mjs && node --check scripts/sre-smoke-check.mjs && node --check scripts/tinyfish-audit.mjs",
     "test": "node --test",
     "validate": "npm run check && npm test",
     "test:e2e": "playwright test --config=playwright.config.mjs"
