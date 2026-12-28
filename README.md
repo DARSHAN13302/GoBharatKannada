@@ -133,6 +133,10 @@ npm run test:e2e
 
 The automated browser workflow installs the same pinned Playwright version and Chromium in GitHub Actions.
 
+## Operations runbook
+
+See [docs/OPERATIONS.md](docs/OPERATIONS.md) for first-time repository configuration, branch protection, release procedure, scheduled maintenance, and incident response.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
