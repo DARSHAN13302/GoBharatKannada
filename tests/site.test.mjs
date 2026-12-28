@@ -81,5 +81,5 @@ test("search-engine crawler files point to the project Pages URL", () => {
   const robots = read("robots.txt");
   const sitemap = read("sitemap.xml");
   assert.match(robots, /Sitemap:\s*https:\/\/darshan13302\.github\.io\/GoBharatKannada\/sitemap\.xml/);
-  assert.match(sitemap, /<loc>https:\/\/darshan13302\.github\.io\/GoBharatKannada\/<\/loc>/);
+  assert.ok(sitemap.includes("<loc>https://darshan13302.github.io/GoBharatKannada/</loc>"));
 });
