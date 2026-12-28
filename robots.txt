@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://darshan13302.github.io/GoBharatKannada/sitemap.xml
+Sitemap: https://go-bharat-kannada.vercel.app/sitemap.xml
