@@ -37,6 +37,10 @@ test("homepage loads with Kannada language and essential channel navigation", as
   await expect(page).toHaveTitle(/GoBharat Kannada/);
   await expect(page.locator("html")).toHaveAttribute("lang", "kn");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("ನಮ್ಮ ಭಾರತ");
+  if (await page.getByRole("button", { name: "Toggle navigation" }).isVisible()) {
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeHidden();
+    await page.getByRole("button", { name: "Toggle navigation" }).click();
+  }
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
   await expect(page.locator("#video-grid .video-card")).toHaveCount(2);
 });
