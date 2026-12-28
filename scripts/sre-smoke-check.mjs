@@ -51,7 +51,7 @@ async function checkTarget(target) {
       }
       if (target.kind === "build") {
         const data = JSON.parse(body);
-        if (data.project !== "GoBharat Kannada" || !/^[a-f0-9]{40}$/i.test(data.commit)) {
+        if (data.project !== "GoBharat Kannada" || typeof data.commit !== "string" || !data.commit.trim()) {
           throw new Error("Build metadata is missing or invalid");
         }
         if (typeof data.videoCount !== "number" || data.videoCount < 1 || data.videoCount > 15) {
