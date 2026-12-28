@@ -14,21 +14,20 @@ Official website for the GoBharat Kannada YouTube channel:
 - Search across the latest public channel uploads.
 - Automatic video gallery refresh from YouTube's public Atom/RSS feed.
 - Scheduled GitHub Actions refresh every six hours, plus manual refresh.
-- Static hosting on GitHub Pages. No database, paid hosting, or YouTube API key is required for the public video gallery.
+- Static hosting on Vercel with Git-linked deployments from the production branch. No database, paid hosting, or YouTube API key is required for the public video gallery.
 
-## Publish the website with GitHub Pages
+## Production deployment on Vercel
 
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Open the **Actions** tab and run **Refresh videos, validate and deploy website**, or push a commit to `main`.
-4. After the workflow succeeds, open:
-   https://darshan13302.github.io/GoBharatKannada/
+1. The GitHub repository is linked to the Vercel project `go-bharat-kannada`.
+2. Push reviewed changes to `main`; Vercel builds and deploys the commit automatically.
+3. The production site is https://go-bharat-kannada.vercel.app/.
+4. The GitHub Actions content-refresh workflow commits changed YouTube feed data, waits for Vercel to deploy that exact commit, and verifies the resulting build metadata and assets.
 
-The first deployment requires the Pages source to be set to **GitHub Actions**. GitHub documents this setup at https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site.
+The production build is configured by `vercel.json` and `scripts/build-site.mjs`. The `dist/` folder is generated during every Vercel build and is not committed.
 
 ## How automatic video updates work
 
-The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. A scheduled workflow rebuilds and redeploys the site every six hours. You can also start it manually from **Actions → Refresh videos, validate and deploy website → Run workflow**.
+The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. The six-hour workflow commits `data/videos.json` only when the list of uploads changes. Vercel then rebuilds from that Git commit automatically. The workflow verifies `/build-info.json`, the production feed, and the site's public assets before it passes. You can start it manually from **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
 If YouTube temporarily makes the feed unavailable, the script preserves the last video list and allows the website deployment to continue.
 
@@ -69,6 +68,7 @@ node scripts/update-videos.mjs
 │   └── styles.css
 ├── data/videos.json
 ├── scripts/
+│   ├── build-site.mjs
 │   ├── sre-smoke-check.mjs
 │   ├── tinyfish-audit.mjs
 │   └── update-videos.mjs
@@ -77,6 +77,7 @@ node scripts/update-videos.mjs
 │   └── site.e2e.spec.mjs
 ├── playwright.config.mjs
 ├── package.json
+├── vercel.json
 ├── SECURITY.md
 ├── favicon.svg
 ├── index.html
