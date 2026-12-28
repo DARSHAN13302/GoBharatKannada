@@ -25,8 +25,7 @@ function tagValue(xml, tagName) {
 
 function attributeValue(xml, tagName, attributeName) {
   const tag = xml.match(new RegExp("<" + tagName + "\\b[^>]*>", "i"))?.[0] || "";
-  const match = tag.match(new RegExp(attributeName + "=(?:\\"([^\\"]+)\\"|'([^']+)')", "i"));
-  const attribute = match?.[1] ?? match?.[2] ?? "";
+  const attribute = tag.match(new RegExp(attributeName + "=\\"([^\\"]+)\\"", "i"))?.[1] || "";
   return attribute ? decodeXml(attribute) : "";
 }
 
