@@ -13,6 +13,8 @@ test("homepage contains Kannada language, responsive metadata and a canonical UR
   assert.match(html, /<html lang="kn">/i);
   assert.match(html, /name="viewport"/i);
   assert.match(html, /name="description"/i);
+  assert.match(html, /http-equiv="Content-Security-Policy"/i);
+  assert.match(html, /strict-origin-when-cross-origin/);
   assert.match(html, /rel="canonical"/i);
   assert.match(html, /GoBharat Kannada/);
 });
