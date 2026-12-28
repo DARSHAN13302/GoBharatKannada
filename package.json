@@ -5,10 +5,11 @@
   "type": "module",
   "description": "Official GoBharat Kannada static website",
   "scripts": {
-    "check": "node --check assets/app.js && node --check scripts/update-videos.mjs && node --check scripts/sre-smoke-check.mjs && node --check scripts/tinyfish-audit.mjs",
+    "check": "node --check assets/app.js && node --check scripts/update-videos.mjs && node --check scripts/sre-smoke-check.mjs && node --check scripts/tinyfish-audit.mjs && node --check scripts/build-site.mjs",
     "test": "node --test",
-    "validate": "npm run check && npm test",
-    "test:e2e": "playwright test --config=playwright.config.mjs"
+    "validate": "npm run check && npm test && npm run build",
+    "test:e2e": "playwright test --config=playwright.config.mjs",
+    "build": "node scripts/build-site.mjs"
   },
   "engines": {
     "node": ">=20"
