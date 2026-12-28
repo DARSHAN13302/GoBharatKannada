@@ -1,0 +1,85 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
+
+const html = read("index.html");
+const css = read("assets/styles.css");
+const app = read("assets/app.js");
+const feed = JSON.parse(read("data/videos.json"));
+
+test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
+  assert.match(html, /<html lang="kn">/i);
+  assert.match(html, /name="viewport"/i);
+  assert.match(html, /name="description"/i);
+  assert.match(html, /rel="canonical"/i);
+  assert.match(html, /GoBharat Kannada/);
+});
+
+test("navigation anchors resolve to existing page sections", () => {
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+  const fragments = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  for (const fragment of fragments) {
+    assert.ok(ids.has(fragment), `Missing in-page target: #${fragment}`);
+  }
+});
+
+test("local stylesheets, scripts and favicon exist", () => {
+  const localReferences = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)]
+    .map((match) => match[1]);
+  for (const reference of localReferences) {
+    const path = new URL(`../${reference.slice(2)}`, import.meta.url);
+    assert.ok(existsSync(path), `Missing local asset: ${reference}`);
+  }
+});
+
+test("external links use HTTPS and new tabs are protected", () => {
+  const anchors = [...html.matchAll(/<a\b([^>]*)>/gi)].map((match) => match[1]);
+  for (const attributes of anchors) {
+    const href = attributes.match(/\bhref="([^"]+)"/i)?.[1];
+    if (href?.startsWith("http")) assert.ok(href.startsWith("https://"), `Non-HTTPS link: ${href}`);
+    if (/\btarget="_blank"/i.test(attributes)) {
+      assert.match(attributes, /\brel="[^"]*noopener[^"]*"/i, `Missing noopener for: ${href}`);
+    }
+    assert.doesNotMatch(attributes, /\bhref="\s*javascript:/i);
+  }
+});
+
+test("the YouTube channel identity and subscription entry point are present", () => {
+  assert.match(html, /youtube\.com\/@GoBharatKannada/);
+  assert.match(html, /sub_confirmation=1/);
+  assert.match(html, /youtube\.com\/@GoBharatKannada\/live/);
+  assert.match(html, /studio\.youtube\.com\/channel\//);
+});
+
+test("video feed has a valid shape and safe YouTube destinations", () => {
+  assert.equal(feed.channelId, "UCbm61Ud8x5s-zqD_wPq0eyg");
+  assert.ok(Array.isArray(feed.videos));
+  assert.ok(feed.videos.length <= 15);
+
+  for (const video of feed.videos) {
+    assert.match(video.id, /^[A-Za-z0-9_-]{11}$/);
+    assert.equal(video.url, `https://www.youtube.com/watch?v=${video.id}`);
+    assert.ok(video.thumbnail.startsWith("https://"));
+    assert.equal(typeof video.title, "string");
+    assert.ok(video.title.length > 0);
+  }
+});
+
+test("video rendering uses text nodes rather than injecting uploaded titles as HTML", () => {
+  assert.match(app, /title\.textContent\s*=\s*video\.title/);
+  assert.doesNotMatch(app, /\.innerHTML\s*=|\beval\s*\(|new Function\s*\(/);
+});
+
+test("responsive and reduced-motion styles are present", () => {
+  assert.match(css, /@media\s*\(max-width:\s*680px\)/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
+test("search-engine crawler files point to the project Pages URL", () => {
+  const robots = read("robots.txt");
+  const sitemap = read("sitemap.xml");
+  assert.match(robots, /Sitemap:\s*https:\/\/darshan13302\.github\.io\/GoBharatKannada\/sitemap\.xml/);
+  assert.match(sitemap, /<loc>https:\/\/darshan13302\.github\.io\/GoBharatKannada<\//);
+});
