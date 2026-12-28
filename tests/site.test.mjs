@@ -79,9 +79,9 @@ test("responsive and reduced-motion styles are present", () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 
-test("search-engine crawler files point to the project Pages URL", () => {
+test("search-engine crawler files point to the Vercel production URL", () => {
   const robots = read("robots.txt");
   const sitemap = read("sitemap.xml");
-  assert.match(robots, /Sitemap:\s*https:\/\/darshan13302\.github\.io\/GoBharatKannada\/sitemap\.xml/);
+  assert.match(robots, /Sitemap:\s*https:\/\/go-bharat-kannada\.vercel\.app\/sitemap\.xml/);
   assert.ok(sitemap.includes("<loc>https://go-bharat-kannada.vercel.app/</loc>"));
 });
