@@ -36,7 +36,10 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Run browser tests
+      - name: Build and validate the deployed static artifact
+        run: npm run validate
+
+      - name: Run browser tests against dist/
         run: npm run test:e2e
 
       - name: Upload browser evidence on failure
