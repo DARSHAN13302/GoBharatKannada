@@ -60,8 +60,7 @@ test("video search filters results and treats remote titles as plain text", asyn
   await expect(page.locator("#video-grid img")).toHaveAttribute("src", /youtube\.com|ytimg\.com/);
   await expect(page.locator("#video-grid article").nth(1).locator("h3")).toHaveText("<img src=x onerror=alert(1)> History");
   await expect(page.locator("#video-grid article img")).toHaveCount(2);
-  await expect(page.locator("#video-grid article img")).toHaveJSProperty("length", 2);
-  await expect(page.locator("#video-grid article img")).not.toHaveJSProperty("onerror", "alert(1)");
+  await expect(page.locator("#video-grid article").nth(1).locator("h3 img")).toHaveCount(0);
 
   await page.getByRole("searchbox").fill("Hampi");
   await expect(page.locator("#video-grid .video-card")).toHaveCount(1);
