@@ -1,15 +1,27 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "dist");
-const commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "local";
-const branch = process.env.VERCEL_GIT_COMMIT_REF || process.env.GITHUB_REF_NAME || "local";
 const builtAt = new Date().toISOString();
+const branch = process.env.VERCEL_GIT_COMMIT_REF || process.env.GITHUB_REF_NAME || "main";
+let commit = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA || "";
 
-if (commit !== "local" && !/^[a-f0-9]{40}$/i.test(commit)) {
-  throw new Error("Build commit must be a full 40-character Git SHA.");
+if (!/^[a-f0-9]{40}$/i.test(commit)) {
+  try {
+    commit = execFileSync("git", ["rev-parse", "HEAD"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"]
+    }).trim();
+  } catch {
+    commit = "";
+  }
+}
+if (!/^[a-f0-9]{40}$/i.test(commit)) {
+  throw new Error("Could not resolve the full Git commit SHA from Vercel metadata or the checked-out repository.");
 }
 
 await rm(output, { recursive: true, force: true });
