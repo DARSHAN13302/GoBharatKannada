@@ -1,14 +1,14 @@
 # GoBharat Kannada — Engineering and Operations Runbook
 
-This runbook is for the public static website and its GitHub Actions deployment.
+This runbook covers the public static website, Vercel production deployment, GitHub Actions engineering gates, and TinyFish monitoring.
 
 ## One-time repository setup
 
-### 1. Enable GitHub Pages
+### 1. Vercel production project
 
-Open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The deployment workflow uses the GitHub Pages artifact model.
+The repository `DARSHAN13302/GoBharatKannada` is linked to the Vercel project `go-bharat-kannada` in the `gate-coach-2027` team. Production domain: https://go-bharat-kannada.vercel.app/.
 
-The Pages build currently stops at `actions/configure-pages` until this repository-level setting is enabled. Do not treat the website as deployed until the deployment and post-deployment smoke-check jobs pass.
+Every push to `main` is built by Vercel using `vercel.json` and `scripts/build-site.mjs`. The static output is `dist/`. Each build publishes `/build-info.json` with the exact source commit, branch, build time, and video count. Do not declare a release healthy until the Vercel deployment is Ready and the GitHub production verification workflow has matched the deployed commit.
 
 ### 2. Protect the production branch
 
@@ -36,7 +36,7 @@ Under **Settings → Code security and analysis**, enable available Dependabot a
 
 The in-chat TinyFish connection is separate from GitHub Actions credentials. For the scheduled GitHub Actions audit, create a TinyFish API key and store it as repository secret `TINYFISH_API_KEY`.
 
-The weekly audit is read-only. It must never sign in to YouTube Studio, subscribe, upload, publish, delete, or change account settings. Review its JSON artifact and the workflow summary. TinyFish agent usage is metered; confirm the account's current wallet/pricing before enabling recurring runs.
+The weekly and post-release browser audit is read-only. It must never sign in to YouTube Studio, subscribe, upload, publish, delete, or change account settings. Review its JSON artifact and the workflow summary. TinyFish agent usage is metered; confirm the account's current wallet/pricing before enabling recurring runs.
 
 ## Normal change procedure
 
@@ -51,12 +51,12 @@ The weekly audit is read-only. It must never sign in to YouTube Studio, subscrib
 
 ## Scheduled maintenance
 
-- YouTube video gallery: public RSS refresh and site redeployment every six hours.
+- YouTube video gallery: public RSS is checked every six hours; changes are committed to `data/videos.json`, causing a Vercel Git deployment. Unchanged feeds do not create commits.
 - Browser regression tests: on pushes, pull requests, and weekday schedule.
-- TinyFish browser audit: weekly and manual.
+- TinyFish browser audit: after successful push deployments, weekly, and manual (GitHub Actions requires the `TINYFISH_API_KEY` secret).
 - CodeQL: on pushes, pull requests, and weekly schedule.
 - Dependabot: weekly GitHub Actions and npm update pull requests.
-- - SRE smoke checks: after each successful deployment, every six hours, and manual dispatch.
+- SRE smoke checks: after each successful refresh/deployment, every six hours, and manual dispatch.
 
 ## Incident response
 
@@ -70,7 +70,7 @@ The weekly audit is read-only. It must never sign in to YouTube Studio, subscrib
 
 ### Video gallery empty or stale
 
-1. Inspect `data/videos.json` in the deployed Pages artifact.
+1. Inspect the production `/data/videos.json` endpoint and `/build-info.json`.
 2. Check the YouTube public Atom feed for the channel ID in `scripts/update-videos.mjs`.
 3. Inspect the feed-refresh step logs.
 4. Do not delete the last known-good feed when YouTube is unavailable; the updater intentionally keeps the previous data on transient errors.
