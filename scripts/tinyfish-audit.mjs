@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 
 const apiKey = process.env.TINYFISH_API_KEY;
-const siteUrl = process.env.SITE_URL || "https://darshan13302.github.io/GoBharatKannada/";
+const siteUrl = process.env.SITE_URL || "https://go-bharat-kannada.vercel.app/";
 
 async function writeSummary(lines) {
   const content = lines.join("\n") + "\n";
@@ -38,6 +38,7 @@ const goal = [
   "Verify in a real browser:",
   "1. The homepage renders, its browser title includes GoBharat Kannada, and the document language is Kannada (kn).",
   "2. The Home, Videos, Live, and About in-page navigation links work.",
+  "3. Confirm /build-info.json exposes a valid commit SHA, branch, build time, and project identity.",
   "3. The video gallery either renders video cards or shows its designed empty/error state. Report broken thumbnails, failed assets, visible JavaScript errors, or broken layout.",
   "4. Confirm the channel Subscribe link points to https://www.youtube.com/@GoBharatKannada?sub_confirmation=1. Do not click it or subscribe.",
   "5. Confirm the YouTube Live link points to https://www.youtube.com/@GoBharatKannada/live. Do not start or join a livestream.",
