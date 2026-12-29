@@ -14,7 +14,7 @@ Official website for the GoBharat Kannada YouTube channel:
 - Search across the latest public channel uploads.
 - Automatic video gallery refresh from YouTube's public Atom/RSS feed.
 - Scheduled GitHub Actions refresh every six hours, plus manual refresh.
-- Static hosting on Vercel with Git-linked deployments from the production branch. No database, paid hosting, or YouTube API key is required for the public video gallery.
+- Static hosting on Vercel with Git-linked deployments from the production branch. No database or YouTube API key is needed while the public RSS feed works; an optional YouTube Data API key enables the official fallback during RSS outages.
 
 ## Production deployment on Vercel
 
@@ -27,9 +27,9 @@ The production build is configured by `vercel.json` and `scripts/build-site.mjs`
 
 ## How automatic video updates work
 
-The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. The six-hour workflow commits `data/videos.json` only when the list of uploads changes. Vercel then rebuilds from that Git commit automatically. The workflow verifies `/build-info.json`, the production feed, and the site's public assets before it passes. You can start it manually from **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
+The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. The six-hour workflow commits `data/videos.json` only when the list of uploads changes. Vercel then rebuilds from that Git commit automatically. The workflow verifies `/build-info.json`, the production feed, and the site's public assets. Vercel verification runs even when YouTube is unavailable, so a feed outage cannot skip the production health check. You can start it manually from **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
-The feed fetch retries temporary network errors and HTTP 408, 425, 429, 500, 502, 503 or 504 responses up to three attempts with a short backoff. If all attempts fail, or YouTube returns an empty, malformed, duplicate or wrong-channel feed, the script preserves the last known-good `data/videos.json` file and exits with a non-zero status. GitHub Actions marks the refresh job as **failed** rather than silently appearing green. After YouTube recovers, rerun **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
+The feed fetch retries temporary network errors and HTTP 408, 425, 429, 500, 502, 503 or 504 responses up to three attempts with a short backoff. If all attempts fail, or YouTube returns an empty, malformed, duplicate or wrong-channel feed, the script preserves the last known-good `data/videos.json` file and exits with a non-zero status. GitHub Actions marks the refresh job as **failed** rather than silently appearing green. For automatic fallback during RSS outages, create a Google Cloud API key with YouTube Data API v3 enabled and add it as the repository secret `YOUTUBE_API_KEY`. The script uses `channels.list` to find the uploads playlist and `playlistItems.list` to retrieve the latest 15 uploads. If the RSS feed is healthy, the API key is not used. If neither source works, the last known-good feed remains intact and the run reports the refresh failure after Vercel production verification has still completed.
 
 ## YouTube publishing
 
@@ -94,7 +94,7 @@ The repository now includes repeatable development, test, security and operation
 | `.github/workflows/ci.yml` | JavaScript syntax, regression tests, JSON and build-artifact checks | Push, pull request, manual |
 | `.github/workflows/e2e.yml` | Playwright browser checks on desktop Chromium and mobile emulation | Push, pull request, weekdays, manual |
 | `.github/workflows/codeql.yml` | CodeQL security analysis of JavaScript and GitHub Actions | Push, pull request, weekly, manual |
-| `.github/workflows/pages.yml` | RSS refresh, validation, GitHub Pages deployment and production smoke checks | Push, every six hours, manual |
+| `.github/workflows/pages.yml` | YouTube RSS/API fallback, validation, feed commit and independent Vercel production verification | Push, every six hours, manual |
 | `.github/workflows/sre-monitor.yml` | Production endpoint and content health checks after content-refresh runs, even when the YouTube feed fails | Content-refresh completion, every six hours, manual |
 | `.github/workflows/tinyfish-qa.yml` | Read-only AI browser audit using TinyFish | Weekly, manual, and after push/manual content-refresh runs |
 | `.github/dependabot.yml` | Weekly dependency and GitHub Actions update pull requests | Weekly |

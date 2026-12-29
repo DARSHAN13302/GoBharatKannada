@@ -11,6 +11,8 @@ const videoUpdater = read("scripts/update-videos.mjs");
 const tinyfishAudit = read("scripts/tinyfish-audit.mjs");
 const tinyfishWorkflow = read(".github/workflows/tinyfish-qa.yml");
 const sreWorkflow = read(".github/workflows/sre-monitor.yml");
+const contentRefreshWorkflow = read(".github/workflows/pages.yml");
+const tinyfishWorkflow = read(".github/workflows/tinyfish-qa.yml");
 const feed = JSON.parse(read("data/videos.json"));
 
 test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
@@ -74,6 +76,10 @@ test("the YouTube channel identity and subscription entry point are present", ()
   assert.match(html, /youtube\.com\/@GoBharatKannada/);
   assert.match(html, /sub_confirmation=1/);
   assert.match(html, /youtube\.com\/@GoBharatKannada\/live/);
+});
+
+test("header navigation includes the live section", () => {
+  assert.match(html, /href="#live">Live/);
 });
 
 test("video feed has a valid shape and safe YouTube destinations", () => {
@@ -148,6 +154,33 @@ test("YouTube refresh preserves the last good feed but fails the workflow on inv
   assert.match(videoUpdater, /duplicate video IDs/);
   assert.match(videoUpdater, /process\.exitCode\s*=\s*1/);
   assert.match(videoUpdater, /last published video list was preserved/);
+  assert.match(videoUpdater, /YOUTUBE_API_KEY/);
+  assert.match(videoUpdater, /youtube\\.googleapis\\.com\\/youtube\\/v3\\/channels/);
+  assert.match(videoUpdater, /youtube\\.googleapis\\.com\\/youtube\\/v3\\/playlistItems/);
+  assert.match(videoUpdater, /official YouTube Data API v3 fallback/);
+  assert.match(videoUpdater, /<entry\\\\b/);
+});
+
+test("Vercel production verification runs even when YouTube feed refresh fails", () => {
+  assert.match(contentRefreshWorkflow, /id: youtube_refresh/);
+  assert.match(contentRefreshWorkflow, /continue-on-error: true/);
+  assert.ok(contentRefreshWorkflow.includes("YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}"));
+  assert.match(contentRefreshWorkflow, /if: always\\(\\)/);
+  assert.ok(contentRefreshWorkflow.includes("steps.content.outputs.commit || github.sha"));
+  assert.match(contentRefreshWorkflow, /FEED_REFRESH_OUTCOME/);
+});
+
+test("TinyFish audits queue without cancelling each other", () => {
+  assert.match(tinyfishWorkflow, /cancel-in-progress: false/);
+});
+
+test("TinyFish only upgrades extraction gaps with repository source and E2E proof", () => {
+  assert.match(tinyfishAudit, /sourceVerified/);
+  assert.match(tinyfishAudit, /document_language_kannada/);
+  assert.match(tinyfishAudit, /responsive_mobile_nav/);
+  assert.match(tinyfishAudit, /mobile navigation opens, navigates and closes/);
+  assert.match(tinyfishAudit, /check.status === "NOT_VERIFIED"/);
+  assert.match(tinyfishAudit, /FAIL result is never overwritten/);
 });
 
 test("TinyFish QA cannot report success when its API key is missing or the audit is not a full PASS", () => {

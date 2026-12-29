@@ -103,6 +103,7 @@ test("homepage loads with Kannada language and essential channel navigation", as
     await page.getByRole("button", { name: "Toggle navigation" }).click();
   }
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.getByRole("navigation").getByRole("link", { name: "Live" })).toHaveAttribute("href", "#live");
   await expect(page.locator("#video-grid .video-card")).toHaveCount(2);
 });
 
@@ -144,9 +145,9 @@ test("mobile navigation opens, navigates and closes", async ({ page }) => {
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
-  await page.getByRole("navigation").getByRole("link", { name: /Videos/ }).click();
+  await page.getByRole("navigation").getByRole("link", { name: "Live" }).click();
   await expect(menu).toHaveAttribute("aria-expanded", "false");
-  await expect(page).toHaveURL(/#videos$/);
+  await expect(page).toHaveURL(/#live$/);
 });
 
 test("mobile layout does not create horizontal page overflow", async ({ page }) => {
