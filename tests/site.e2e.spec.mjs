@@ -208,7 +208,7 @@ test("desktop header navigation is keyboard operable", async ({ page }) => {
   await mockVideoFeed(page);
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/");
-  await page.locator(".brand").focus();
+  await page.locator(".brand").first().focus();
   await page.keyboard.press("Tab");
   await expect(page.locator('#primary-nav a[href="#home"]')).toBeFocused();
   await page.keyboard.press("Tab");
