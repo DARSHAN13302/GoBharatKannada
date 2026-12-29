@@ -111,7 +111,7 @@ To enable the GitHub Actions integration:
 4. Enter the exact name `TINYFISH_API_KEY`.
 5. Paste the API key into the Secret field and select **Add secret**. Do not put the key in a workflow YAML file, commit it, or paste it into an issue or chat.
 6. Open **Actions → TinyFish - AI browser quality audit → Run workflow**, select branch `main`, and run it.
-7. Open the resulting workflow run. Confirm the **Read-only AI browser audit** job actually executes and finishes successfully. A missing secret, invalid key, partial audit or failed audit now produces a failed workflow rather than a false-green result.
+7. Open the resulting workflow run. Confirm the **Read-only AI browser audit** job actually executes and finishes successfully. A missing secret, invalid key, confirmed failed check, or critical/high-severity issue fails the workflow. An audit marked PARTIAL because an optional check could not be verified remains visibly PARTIAL in its artifact and summary, but does not fail the whole pipeline unless a blocking issue is found.
 
 To create the key, sign in at https://agent.tinyfish.ai/api-keys and create a dedicated key for this repository. The key is sent by the workflow to TinyFish using the `X-API-Key` header. The TinyFish connection inside ChatGPT and this GitHub Actions key are separate credentials. Never commit the key. Agent runs may consume wallet credits, so review your TinyFish wallet and usage before leaving scheduled audits enabled. See https://docs.tinyfish.ai/tinyagent/tutorial and https://docs.tinyfish.ai/tinyagent/api/agent.
 
