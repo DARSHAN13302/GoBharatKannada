@@ -109,20 +109,16 @@ img { max-width: 100%; }
 .temple-lightbox-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 15px; }
 .temple-lightbox-links a { color: #edb367; font-size: 8px; font-weight: 900; letter-spacing: .1em; }
 .temple-lightbox-links a:hover { color: #fff; }
-.destinations-section { padding: 91px 0 96px; background: #eee9dc; }
-.dark-eyebrow { color: #a86b29; }
-.dark-heading h2 { color: #20231d; }
-.dark-heading .section-number { color: #9b9487; }
-.destination-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: 220px 220px; gap: 15px; }
-.destination-card { min-width: 0; position: relative; overflow: hidden; background: #313930; isolation: isolate; }
-.destination-card.destination-large { grid-row: span 2; }
-.destination-card img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.destination-card:hover img { transform: scale(1.06); }
-.destination-card::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #080a08e8 0%, #080a0866 42%, #080a0808 100%); }
-.destination-overlay { position: absolute; left: 20px; right: 18px; bottom: 18px; color: #fff; }
-.destination-overlay h3 { margin: 7px 0 3px; font-family: "Noto Sans Kannada", sans-serif; font-size: clamp(15px, 1.7vw, 21px); line-height: 1.5; }
-.destination-overlay p { margin: 0; color: #d7d1c6; font-size: 9px; }
-.destination-large .destination-overlay h3 { font-size: clamp(22px, 2.5vw, 33px); }
+.vedas-section { padding: 82px 0 78px; background: #eee9dc; }
+.veda-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
+.veda-card { position: relative; min-height: 220px; padding: 22px 20px 19px; border: 1px solid #d7cebd; background: #f8f5ed; }
+.veda-number { position: absolute; top: 15px; right: 16px; color: #b1a48f; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.veda-symbol { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 15px; border: 1px solid #c68b42; border-radius: 50%; color: #9b612b; font-family: "Noto Sans Kannada", sans-serif; font-size: 20px; font-weight: 800; }
+.veda-card h3 { margin: 0 0 2px; color: #20231d; font-family: "Noto Sans Kannada", sans-serif; font-size: 17px; }
+.veda-card > strong { color: #a36b30; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.veda-card p { margin: 12px 0 0; color: #696a60; font-size: 10px; line-height: 1.7; }
+.veda-footnote { margin: 19px 0 8px; color: #777366; font-size: 8px; line-height: 1.7; }
+.veda-channel-link { display: inline-flex; margin-top: 10px; }
 .videos-section { padding: 88px 0 90px; background: #f8f5ed; }
 .video-tools { margin: 28px 0 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .search-box { width: min(400px, 100%); min-height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #ddd7c9; background: #fff; color: #887c68; }
@@ -155,10 +151,7 @@ img { max-width: 100%; }
 .button-dark { background: #171815; color: #fff; }
 .button-dark:hover { background: #276c4f; }
 .feed-note { margin: 18px 0 0; color: #8c887e; font-size: 8px; text-align: center; }
-.live-section { min-height: 450px; padding: 74px max(8.2vw, 28px); display: grid; grid-template-columns: 1fr .6fr; align-items: center; gap: 6vw; position: relative; overflow: hidden; isolation: isolate; background: #14231c; color: #fff; }
-.live-bg, .live-overlay { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
-.live-bg { object-fit: cover; object-position: center 52%; }
-.live-overlay { z-index: -1; background: linear-gradient(90deg, #10160feF, #111710d9 50%, #11171085 100%); }
+.live-section { min-height: 390px; padding: 74px max(8.2vw, 28px); display: grid; grid-template-columns: 1fr .6fr; align-items: center; gap: 6vw; position: relative; overflow: hidden; background: radial-gradient(ellipse at 85% 10%, #31513b55, transparent 36%), linear-gradient(120deg, #101710, #19291f 55%, #101610); color: #fff; }
 .live-copy { max-width: 620px; }
 .live-copy h2 { margin: 0; font-family: "Noto Sans Kannada", sans-serif; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.4; }
 .live-copy h2 em { color: #edb367; font-style: normal; }
@@ -173,13 +166,16 @@ img { max-width: 100%; }
 .live-card small { color: #c0c2b5; font-size: 9px; }
 .about-section { padding: 90px 0 84px; background: #eee9dc; }
 .channel-panel { overflow: hidden; border: 1px solid #d8d0c1; background: #161714; box-shadow: 0 22px 55px #241f1713; }
-.channel-cover { height: 360px; position: relative; overflow: hidden; background: linear-gradient(115deg, #171a14 0%, #30382c 62%, #675136 100%); }
-.channel-cover img { position: absolute; inset: 0 4% 0 auto; width: auto; max-width: 42%; height: 100%; object-fit: contain; object-position: center center; }
-.cover-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #11120ff2 0%, #11120fbd 40%, #11120f14 76%), linear-gradient(0deg, #11120f67, transparent 55%); }
-.cover-caption { position: absolute; left: 5.5%; bottom: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; color: #fff; }
+.channel-cover { min-height: 245px; height: clamp(245px, 28vw, 350px); position: relative; overflow: hidden; display: flex; align-items: center; background: radial-gradient(ellipse at 78% 20%, #c28a4040, transparent 32%), linear-gradient(110deg, #101811 0%, #1d3023 48%, #20271d 100%); }
+.channel-cover::before, .channel-cover::after { content: ""; position: absolute; pointer-events: none; border: 1px solid #d9af6c35; transform: rotate(45deg); }
+.channel-cover::before { width: 240px; height: 240px; right: 12%; top: -95px; }
+.channel-cover::after { width: 320px; height: 320px; right: 8%; top: -135px; }
+.cover-pattern { position: absolute; right: 6%; top: 12%; bottom: 12%; width: 42%; display: grid; grid-template-columns: 1fr 1fr; align-content: center; justify-items: center; gap: 15px; color: #e9c58f36; font-family: "Noto Sans Kannada", sans-serif; font-size: clamp(17px, 2vw, 26px); font-weight: 800; letter-spacing: .14em; transform: rotate(-7deg); }
+.cover-caption { position: relative; z-index: 1; left: auto; bottom: auto; margin-left: 6%; display: flex; flex-direction: column; align-items: flex-start; gap: 9px; color: #fff; }
 .cover-caption span { color: #f1bd73; font-size: 8px; font-weight: 900; letter-spacing: .17em; }
-.cover-caption strong { font-family: "Noto Sans Kannada", sans-serif; font-size: clamp(22px, 3vw, 34px); }
-.cover-caption small { color: #e4ded1; font-size: 9px; letter-spacing: .19em; }
+.cover-caption strong { font-size: clamp(28px, 4vw, 48px); font-weight: 900; letter-spacing: -.05em; }
+.cover-caption small { color: #e4ded1; font-family: "Noto Sans Kannada", sans-serif; font-size: 12px; letter-spacing: .06em; }
+.cover-side-label { position: absolute; z-index: 1; right: 5%; bottom: 20px; color: #dac398; font-size: 8px; font-weight: 800; letter-spacing: .18em; }
 .channel-details { padding: 26px 5.5% 30px; display: grid; grid-template-columns: 115px 1fr; gap: 26px; align-items: start; color: #fff; }
 .channel-avatar { width: 112px; height: 112px; object-fit: cover; object-position: center 20%; border: 3px solid #e9bb7d; border-radius: 50%; background: #333; }
 .channel-identity h3 { margin: 0; font-size: clamp(21px, 2.4vw, 28px); letter-spacing: -.04em; }
@@ -190,6 +186,26 @@ img { max-width: 100%; }
 .creator-studio-link:hover { color: #fff; }
 .channel-tags span { padding: 6px 9px; border: 1px solid #ffffff33; color: #e7c99f; font-size: 7px; font-weight: 800; letter-spacing: .11em; }
 .channel-note { max-width: 900px; margin: 16px auto 0; color: #777366; font-size: 8px; line-height: 1.8; text-align: center; }
+.contact-section { padding: 82px 0 76px; background: #11130f; color: #f8f3e9; }
+.contact-section .section-heading { margin-bottom: 27px; }
+.social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.social-card { min-width: 0; min-height: 82px; padding: 15px 16px; display: flex; align-items: center; gap: 13px; border: 1px solid #ffffff2b; background: #ffffff08; color: #f8f3e9; }
+.social-card-active { transition: background .2s, border-color .2s, transform .2s; }
+.social-card-active:hover { border-color: #e8b875a8; background: #ffffff12; transform: translateY(-2px); }
+.social-card-pending { color: #a8a89d; border-style: dashed; background: #ffffff04; }
+.social-icon { width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; border: 1px solid #e4bd7a73; border-radius: 50%; color: #edbd77; }
+.social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+.social-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 4px; }
+.social-copy strong { color: #fff; font-size: 12px; }
+.social-copy small { color: #a9a99f; font-size: 8px; line-height: 1.5; }
+.social-arrow { color: #efbc77; font-size: 17px; }
+.social-status { color: #8d8d83; font-size: 7px; font-weight: 800; letter-spacing: .08em; white-space: nowrap; }
+.contact-bottom { margin-top: 22px; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border: 1px solid #ffffff26; background: linear-gradient(110deg, #ffffff0a, #ffffff03); }
+.contact-bottom > div { max-width: 620px; }
+.contact-kicker { display: block; margin-bottom: 7px; color: #e7b66e; font-size: 8px; font-weight: 900; letter-spacing: .15em; }
+.contact-bottom strong { color: #fff; font-family: "Noto Sans Kannada", sans-serif; font-size: 17px; }
+.contact-bottom p { margin: 6px 0 0; color: #b6b6aa; font-size: 9px; line-height: 1.7; }
+.contact-bottom .button { flex: 0 0 auto; }
 .site-footer { padding: 42px max(8.2vw, 28px) 18px; background: #11120f; color: #fff; }
 .footer-main { display: grid; grid-template-columns: 1.15fr .85fr 1fr; align-items: center; gap: 25px; padding-bottom: 30px; }
 .footer-brand .brand-copy small { color: #9d9c92; }
@@ -204,8 +220,7 @@ img { max-width: 100%; }
   .primary-nav { gap: 16px; }
   .primary-nav > a:not(.nav-subscribe) { font-size: 9px; }
   .section-wrap { width: min(100% - 44px, 1280px); }
-  .destination-grid { grid-template-rows: 195px 195px; }
-  .video-grid { gap: 13px; }
+  .veda-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .site-header { min-height: 68px; padding: 0 20px; }
@@ -229,7 +244,7 @@ img { max-width: 100%; }
   .hero-stats span { font-size: 6px; }
   .scroll-cue { display: none; }
   .section-wrap { width: calc(100% - 42px); }
-  .temple-section, .destinations-section, .videos-section, .about-section { padding-top: 65px; padding-bottom: 65px; }
+  .temple-section, .vedas-section, .videos-section, .about-section, .contact-section { padding-top: 65px; padding-bottom: 65px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 9px; margin-bottom: 25px; }
   .section-number { margin: 0; }
   .temple-section .section-wrap { width: calc(100% - 20px); }
@@ -238,12 +253,11 @@ img { max-width: 100%; }
   .temple-tile-label { font-size: 8px; opacity: 1; transform: none; }
   .temple-gallery-toolbar { gap: 10px; }
   .temple-gallery-quality { margin-left: 0; }
-  .destination-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 220px 185px; gap: 10px; }
-  .destination-large { grid-row: span 2; }
-  .destination-overlay { left: 13px; right: 12px; bottom: 13px; }
-  .destination-overlay h3 { font-size: 15px; }
-  .destination-large .destination-overlay h3 { font-size: 21px; }
   .video-tools { align-items: flex-start; flex-direction: column; }
+  .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-bottom { align-items: flex-start; flex-direction: column; }
+  .contact-bottom .button { width: 100%; }
+
   .search-box { width: 100%; }
   .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .video-info { padding: 12px; }
@@ -253,8 +267,10 @@ img { max-width: 100%; }
   .video-placeholder span:first-child { height: 100px; margin: 0 -10px 14px; }
   .live-section { min-height: 560px; padding: 66px 23px; grid-template-columns: 1fr; gap: 28px; }
   .live-card { min-height: 185px; }
-  .channel-cover { height: 300px; }
-  .channel-cover img { max-width: 50%; object-position: center center; }
+  .channel-cover { min-height: 220px; height: 250px; }
+  .cover-pattern { right: 1%; width: 44%; }
+  .cover-caption { max-width: 70%; }
+  .cover-side-label { font-size: 6px; right: 12px; }
   .channel-details { padding: 22px 22px 25px; grid-template-columns: 76px 1fr; gap: 16px; }
   .channel-avatar { width: 74px; height: 74px; border-width: 2px; }
   .channel-identity h3 { font-size: 20px; }
@@ -270,16 +286,19 @@ img { max-width: 100%; }
   .hero-description { font-size: 12px; }
   .hero-english { font-size: 10px; }
   .button { min-height: 42px; padding: 0 13px; font-size: 8px; }
-  .destination-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 180px 180px; }
-  .destination-overlay h3 { font-size: 12px; }
-  .destination-overlay p { font-size: 8px; }
   .video-grid { grid-template-columns: 1fr; }
+  .veda-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .veda-card { min-height: 185px; padding: 15px 13px; }
+  .social-grid { grid-template-columns: 1fr; }
+  .contact-bottom { padding: 18px 15px; }
   .video-info h3 { min-height: 0; font-size: 13px; }
-  .channel-cover { height: 265px; }
-  .channel-cover img { max-width: 54%; }
-  .cover-caption { left: 20px; bottom: 20px; }
+  .channel-cover { min-height: 210px; height: 225px; }
+  .cover-caption { margin-left: 20px; max-width: 78%; }
+  .cover-pattern { opacity: .5; right: -8%; width: 55%; }
+  .cover-side-label { display: none; }
   .channel-details { grid-template-columns: 1fr; }
   .channel-avatar { width: 80px; height: 80px; }
+
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

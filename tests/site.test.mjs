@@ -101,3 +101,12 @@ test("search-engine crawler files point to the Vercel production URL", () => {
   assert.match(robots, /Sitemap:\s*https:\/\/go-bharat-kannada\.vercel\.app\/sitemap\.xml/);
   assert.ok(sitemap.includes("<loc>https://go-bharat-kannada.vercel.app/</loc>"));
 });
+
+
+test("the website is focused on temples, Vedas and contact rather than the travel-destinations block", () => {
+  assert.match(html, /id="vedas"/);
+  assert.match(html, /id="contact"/);
+  assert.doesNotMatch(html, /id="destinations"|destinations-section|Mountains, palaces, rivers and coastlines/);
+  assert.match(html, /darshan-user-channel-avatar\\.webp/);
+  assert.doesNotMatch(html, /Puneeth_Rajkumar|House_Boat|Pangongtso|Jaipur_hawa_mahal/);
+});

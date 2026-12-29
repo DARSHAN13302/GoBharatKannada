@@ -14,8 +14,6 @@ This redesign uses the following Wikimedia Commons photographs. Images are loade
 | Destinations | [Pangong Tso](https://commons.wikimedia.org/wiki/File:Pangongtso.jpg) | HerrK | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Destinations | [Harmandir Sahib / Golden Temple](https://commons.wikimedia.org/wiki/File:Harmandir_Sahib,_Golden_Temple.jpg) | Raavimohantydelhi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Destinations | [Hawa Mahal, Jaipur](https://commons.wikimedia.org/wiki/File:Jaipur_hawa_mahal_photo.jpg) | Kosuruvrao | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Channel panel | [Puneeth Rajkumar (2017)](https://commons.wikimedia.org/wiki/File:Puneeth_Rajkumar_(2017).jpg) | Fireye studio | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Channel avatar | [Darshan Thoogudeepa Kannada film actor](https://commons.wikimedia.org/wiki/File:Darshan_Thoogudeepa_kannada_film_actor.jpg) | Dasa darshan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The portrait photographs are used as visual references for the channel's tribute/profile styling only. They do not imply endorsement, sponsorship, or affiliation by the pictured actors.
 
@@ -23,3 +21,8 @@ The portrait photographs are used as visual references for the channel's tribute
 ## Temple photo wall
 
 The temple gallery queries Wikimedia Commons category trees at runtime. Each image is a separate Commons file, not a combined montage. The photo viewer displays the file author, licence label and direct Commons file-description page for each photograph. The page requests resized thumbnails for the grid and opens a larger rendition/original only when a visitor selects a photo. See [Quality images of temples in India](https://commons.wikimedia.org/wiki/Category:Quality_images_of_temples_in_India), [Temples in India](https://commons.wikimedia.org/wiki/Category:Temples_in_India), and the linked state/religion subcategories for the source collection.
+
+
+## Channel profile photograph
+
+The circular channel profile photograph used in the About section is cropped directly from the GoBharat Kannada YouTube channel screenshot supplied by the channel owner in this conversation. It is not an external stock image. The website's channel banner panel is CSS-only and contains no portrait photograph.

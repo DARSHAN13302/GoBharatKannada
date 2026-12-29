@@ -125,15 +125,15 @@
       const name = cleanTitle(page.title);
       const description = htmlToText(metadata.ImageDescription?.value);
       const categories = htmlToText(metadata.Categories?.value);
-      const qualityCategory = /quality images of temples in india/i.test(categories);
-      const searchable = name + " " + description;
-      const looksLikeTemple = /\b(temple|mandir|mandira|devalaya|gopuram|shrine|pagoda|basadi|vimana|monastery)\b/i.test(searchable);
+      const searchable = name + " " + description + " " + categories;
+      const looksLikeTemple = /\b(temple|temples|mandir|mandira|devalaya|gopuram|shrine|pagoda|basadi|vimana|monastery)\b/i.test(searchable);
+      const peopleOrUnwanted = /\b(people|person|man|woman|boy|girl|monk|priest|devotee|crowd|tourist|pilgrim|worshipper|worshippers|selfie|portrait|human|flash|flashlight|spotlight|laser|fireworks|lens flare|light painting)\b/i.test(name + " " + description);
       const looksLikeGraphic = /\b(map|diagram|floor plan|sketch|painting|drawing|poster|logo|coat of arms|flag)\b/i.test(name);
       const width = Number(info.width || 0);
       const height = Number(info.height || 0);
       const licenseName = htmlToText(metadata.LicenseShortName?.value);
       const thumbnail = info.thumburl || "";
-      if (!thumbnail || looksLikeGraphic || (!qualityCategory && !looksLikeTemple)) continue;
+      if (!thumbnail || looksLikeGraphic || !looksLikeTemple || peopleOrUnwanted) continue;
       if (Math.max(width, height) < 1200 || Math.min(width, height) < 600) continue;
       if (!licenseName || /fair use|non-free/i.test(licenseName)) continue;
 

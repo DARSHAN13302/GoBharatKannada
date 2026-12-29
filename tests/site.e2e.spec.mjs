@@ -173,3 +173,18 @@ test("temple gallery loads separate images and opens attribution plus an HD sour
   await page.locator("#temple-lightbox-close").click();
   await expect(page.locator("#temple-lightbox")).not.toHaveAttribute("open", "");
 });
+
+
+test("navigation, contact section and social destinations are accurate", async ({ page }) => {
+  await mockVideoFeed(page);
+  await page.goto("/");
+  await expect(page.locator("#destinations")).toHaveCount(0);
+  await expect(page.locator("#vedas")).toBeAttached();
+  await expect(page.locator("#contact")).toBeAttached();
+  await expect(page.locator(".channel-avatar")).toHaveAttribute("src", /darshan-user-channel-avatar/);
+  await expect(page.locator(".channel-cover img")).toHaveCount(0);
+  await expect(page.locator(".social-card-active")).toHaveCount(2);
+  await expect(page.locator(".social-card-pending")).toHaveCount(4);
+  await expect(page.locator('.social-card-active[href*="youtube.com/@GoBharatKannada"]')).toBeAttached();
+  await expect(page.locator('.social-card-active[href*="github.com/DARSHAN13302/GoBharatKannada"]')).toBeAttached();
+});
