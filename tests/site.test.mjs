@@ -111,3 +111,26 @@ test("the website is focused on temples, Vedas and contact rather than the trave
   assert.match(html, /darshan-user-channel-avatar\.webp/);
   assert.doesNotMatch(html, /Puneeth_Rajkumar|House_Boat|Pangongtso|Jaipur_hawa_mahal/);
 });
+
+
+test("all supplied creator social profiles are active HTTPS links with their logos", () => {
+  const profiles = [
+    "https://www.facebook.com/darshans0123",
+    "https://www.instagram.com/darshans0123/",
+    "https://x.com/DarshanPes13302",
+    "https://www.linkedin.com/in/darshan-ss-dss/"
+  ];
+  for (const url of profiles) {
+    assert.ok(html.includes(url), `Missing creator profile: ${url}`);
+    assert.ok(html.includes(`<a class="social-card social-card-active" href="${url}"`), `Profile is not an active social card: ${url}`);
+  }
+  assert.doesNotMatch(html, /social-card-pending|LINK PENDING|Official profile URL needed/);
+  assert.equal([...html.matchAll(/class="social-icon"/g)].length, 6);
+});
+
+test("four Veda cards are accessible, expandable and bilingual", () => {
+  assert.equal([...html.matchAll(/<details class="veda-card">/g)].length, 4);
+  assert.equal([...html.matchAll(/<summary class="veda-card-summary">/g)].length, 4);
+  for (const name of ["Rigveda", "Yajurveda", "Samaveda", "Atharvaveda"]) assert.ok(html.includes(name));
+  assert.match(html, /dating and linguistic scholarship/);
+});
