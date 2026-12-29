@@ -161,6 +161,8 @@ img { max-width: 100%; }
 .channel-identity > p { margin: 6px 0; color: #c6c6bd; font-size: 10px; }
 .channel-identity .channel-description { max-width: 820px; margin: 14px 0 16px; color: #dedbd2; font-family: "Noto Sans Kannada", sans-serif; font-size: 11px; line-height: 1.9; }
 .channel-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 17px; }
+.creator-studio-link { display: inline-flex; align-items: center; margin: 12px 0 0 12px; color: #e8bd7e; font-size: 8px; font-weight: 900; letter-spacing: .1em; }
+.creator-studio-link:hover { color: #fff; }
 .channel-tags span { padding: 6px 9px; border: 1px solid #ffffff33; color: #e7c99f; font-size: 7px; font-weight: 800; letter-spacing: .11em; }
 .channel-note { max-width: 900px; margin: 16px auto 0; color: #777366; font-size: 8px; line-height: 1.8; text-align: center; }
 .site-footer { padding: 42px max(8.2vw, 28px) 18px; background: #11120f; color: #fff; }

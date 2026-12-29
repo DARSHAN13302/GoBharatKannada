@@ -36,7 +36,9 @@ test("homepage loads with Kannada language and essential channel navigation", as
   await page.goto("/");
   await expect(page).toHaveTitle(/GoBharat Kannada/);
   await expect(page.locator("html")).toHaveAttribute("lang", "kn");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("ನಮ್ಮ ಭಾರತ");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("ENDLESS");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("DISCOVERY");
+  await expect(page.locator(".hero-kannada")).toContainText("ಭಾರತದ ಪ್ರತಿಯೊಂದು ದಾರಿಯಲ್ಲೂ");
   if (await page.getByRole("button", { name: "Toggle navigation" }).isVisible()) {
     await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeHidden();
     await page.getByRole("button", { name: "Toggle navigation" }).click();
