@@ -177,16 +177,21 @@ test("TinyFish only upgrades extraction gaps with repository source and E2E proo
   assert.match(tinyfishAudit, /sourceVerified/);
   assert.match(tinyfishAudit, /document_language_kannada/);
   assert.match(tinyfishAudit, /responsive_mobile_nav/);
+  assert.match(tinyfishAudit, /horizontal_overflow/);
+  assert.match(tinyfishAudit, /keyboard_navigation/);
+  assert.match(tinyfishAudit, /desktop header navigation is keyboard operable/);
   assert.match(tinyfishAudit, /mobile navigation opens, navigates and closes/);
   assert.match(tinyfishAudit, /check.status === "NOT_VERIFIED"/);
   assert.match(tinyfishAudit, /FAIL result is never overwritten/);
 });
 
-test("TinyFish QA cannot report success when its API key is missing or the audit is not a full PASS", () => {
+test("TinyFish blocks real failures but keeps incomplete non-blocking audits visible", () => {
   assert.match(tinyfishAudit, /TINYFISH_API_KEY is not configured/);
   assert.match(tinyfishAudit, /TINYFISH_API_KEY is required\. Stopping before making any TinyFish API request/);
   assert.match(tinyfishAudit, /process\.exitCode\s*=\s*1/);
-  assert.match(tinyfishAudit, /overall !== "PASS"/);
+  assert.match(tinyfishAudit, /overall === "FAIL"/);
+  assert.match(tinyfishAudit, /overall === "PARTIAL"/);
+  assert.match(tinyfishAudit, /non-blocking NOT_VERIFIED checks/);
 });
 
 
