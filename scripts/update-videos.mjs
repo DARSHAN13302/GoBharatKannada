@@ -66,6 +66,11 @@ async function main() {
     const id = tagValue(entry, "yt:videoId") || tagValue(entry, "videoId");
     if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
 
+    const entryChannelId = tagValue(entry, "yt:channelId");
+    if (entryChannelId && entryChannelId !== channelId) {
+      throw new Error("YouTube returned a video from an unexpected channel: " + entryChannelId);
+    }
+
     const title = tagValue(entry, "title") || "GoBharat Kannada video";
     const published = tagValue(entry, "published") || tagValue(entry, "updated");
     const updated = tagValue(entry, "updated");
@@ -81,8 +86,13 @@ async function main() {
     };
   }).filter(Boolean).slice(0, 15);
 
-  if (videos.length === 0 && previous?.videos?.length) {
-    throw new Error("YouTube feed returned zero videos; refusing to replace the last known-good list.");
+  if (videos.length === 0) {
+    throw new Error("YouTube feed returned zero valid videos; refusing to publish an empty or malformed feed.");
+  }
+
+  const videoIds = videos.map((video) => video.id);
+  if (new Set(videoIds).size !== videoIds.length) {
+    throw new Error("YouTube feed contains duplicate video IDs; refusing to publish an ambiguous list.");
   }
 
   if (previous && JSON.stringify(previous.videos) === JSON.stringify(videos)) {
@@ -99,6 +109,8 @@ async function main() {
 try {
   await main();
 } catch (error) {
-  console.error("YouTube feed refresh failed; keeping the last published video list.", error);
+  console.error("YouTube feed refresh FAILED. The last published video list was preserved; GitHub Actions will report this run as failed.", error);
   // Do not overwrite the last known-good video list during a transient feed outage.
+  // Returning a non-zero exit code makes the failure visible instead of showing a false-green workflow.
+  process.exitCode = 1;
 }

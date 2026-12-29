@@ -7,6 +7,8 @@ const html = read("index.html");
 const css = read("assets/styles.css");
 const app = read("assets/app.js");
 const templeGallery = read("assets/temple-gallery.js");
+const videoUpdater = read("scripts/update-videos.mjs");
+const tinyfishAudit = read("scripts/tinyfish-audit.mjs");
 const feed = JSON.parse(read("data/videos.json"));
 
 test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
@@ -133,4 +135,19 @@ test("four Veda cards are accessible, expandable and bilingual", () => {
   assert.equal([...html.matchAll(/<summary class="veda-card-summary">/g)].length, 4);
   for (const name of ["Rigveda", "Yajurveda", "Samaveda", "Atharvaveda"]) assert.ok(html.includes(name));
   assert.match(html, /layers and chronology are subjects of historical and linguistic scholarship/);
+});
+
+
+test("YouTube refresh preserves the last good feed but fails the workflow on invalid or unavailable data", () => {
+  assert.match(videoUpdater, /YouTube feed returned zero valid videos/);
+  assert.match(videoUpdater, /unexpected channel/);
+  assert.match(videoUpdater, /duplicate video IDs/);
+  assert.match(videoUpdater, /process\.exitCode\s*=\s*1/);
+  assert.match(videoUpdater, /last published video list was preserved/);
+});
+
+test("TinyFish QA cannot report success when its API key is missing or the audit is not a full PASS", () => {
+  assert.match(tinyfishAudit, /TINYFISH_API_KEY is not configured/);
+  assert.match(tinyfishAudit, /process\.exitCode\s*=\s*1/);
+  assert.match(tinyfishAudit, /overall !== "PASS"/);
 });

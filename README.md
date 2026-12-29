@@ -29,7 +29,7 @@ The production build is configured by `vercel.json` and `scripts/build-site.mjs`
 
 The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. The six-hour workflow commits `data/videos.json` only when the list of uploads changes. Vercel then rebuilds from that Git commit automatically. The workflow verifies `/build-info.json`, the production feed, and the site's public assets before it passes. You can start it manually from **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
-If YouTube temporarily makes the feed unavailable, the script preserves the last video list and allows the website deployment to continue.
+If YouTube temporarily makes the feed unavailable, or returns an empty, malformed, duplicate or wrong-channel feed, the script preserves the last known-good `data/videos.json` file and exits with a non-zero status. GitHub Actions therefore marks the refresh job as **failed** and sends a visible failure notification instead of silently appearing green. After YouTube recovers, rerun **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
 ## YouTube publishing
 
@@ -106,11 +106,14 @@ The TinyFish workflow performs a read-only check of the public production websit
 To enable the GitHub Actions integration:
 
 1. Create a TinyFish API key at https://agent.tinyfish.ai/api-keys.
-2. In this repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-3. Name the secret `TINYFISH_API_KEY` and paste the key value.
-4. Run **Actions → TinyFish - AI browser quality audit → Run workflow** to test it, or let its weekly schedule run.
+2. In this repository, open **Settings → Secrets and variables → Actions**.
+3. Select **New repository secret**.
+4. Enter the exact name `TINYFISH_API_KEY`.
+5. Paste the API key into the Secret field and select **Add secret**. Do not put the key in a workflow YAML file, commit it, or paste it into an issue or chat.
+6. Open **Actions → TinyFish - AI browser quality audit → Run workflow**, select branch `main`, and run it.
+7. Open the resulting workflow run. Confirm the **Read-only AI browser audit** job actually executes and finishes successfully. A missing secret, invalid key, partial audit or failed audit now produces a failed workflow rather than a false-green result.
 
-The TinyFish connection inside ChatGPT and the API key used by GitHub Actions are separate credentials. Never commit the key to the repository. TinyAgent usage is metered; check your TinyFish wallet/pricing before enabling recurring runs. See https://docs.tinyfish.ai/tinyagent/tutorial and https://www.tinyfish.ai/.
+To create the key, sign in at https://agent.tinyfish.ai/api-keys and create a dedicated key for this repository. The key is sent by the workflow to TinyFish using the `X-API-Key` header. The TinyFish connection inside ChatGPT and this GitHub Actions key are separate credentials. Never commit the key. Agent runs may consume wallet credits, so review your TinyFish wallet and usage before leaving scheduled audits enabled. See https://docs.tinyfish.ai/tinyagent/tutorial and https://docs.tinyfish.ai/tinyagent/api/agent.
 
 ### Pull requests and releases
 

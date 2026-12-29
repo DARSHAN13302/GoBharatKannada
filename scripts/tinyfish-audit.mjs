@@ -20,7 +20,7 @@ if (!apiKey) {
     "Create a TinyFish API key and add it under Settings → Secrets and variables → Actions.",
     "The ChatGPT TinyFish connection and GitHub Actions API credentials are separate."
   ]);
-  process.exit(0);
+  process.exitCode = 1;
 }
 
 const expectedOutput = JSON.stringify({
@@ -132,4 +132,7 @@ await writeSummary([
   "tinyfish-audit-result.json contains the full result."
 ]);
 
-if (overall === "FAIL") process.exitCode = 1;
+if (overall !== "PASS") {
+  console.error("TinyFish QA did not return an unqualified PASS result. Treat this run as failed and review the audit report.");
+  process.exitCode = 1;
+}
