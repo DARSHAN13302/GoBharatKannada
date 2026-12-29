@@ -152,6 +152,7 @@ test("YouTube refresh preserves the last good feed but fails the workflow on inv
 
 test("TinyFish QA cannot report success when its API key is missing or the audit is not a full PASS", () => {
   assert.match(tinyfishAudit, /TINYFISH_API_KEY is not configured/);
+  assert.match(tinyfishAudit, /TINYFISH_API_KEY is required\. Stopping before making any TinyFish API request/);
   assert.match(tinyfishAudit, /process\.exitCode\s*=\s*1/);
   assert.match(tinyfishAudit, /overall !== "PASS"/);
 });

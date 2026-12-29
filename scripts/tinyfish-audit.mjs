@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 
-const apiKey = process.env.TINYFISH_API_KEY;
+const apiKey = (process.env.TINYFISH_API_KEY || "").trim();
 const siteUrl = process.env.SITE_URL || "https://go-bharat-kannada.vercel.app/";
 
 async function writeSummary(lines) {
@@ -20,7 +20,7 @@ if (!apiKey) {
     "Create a TinyFish API key and add it under Settings → Secrets and variables → Actions.",
     "The ChatGPT TinyFish connection and GitHub Actions API credentials are separate."
   ]);
-  process.exitCode = 1;
+  throw new Error("TINYFISH_API_KEY is required. Stopping before making any TinyFish API request.");
 }
 
 const expectedOutput = JSON.stringify({
