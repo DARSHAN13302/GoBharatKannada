@@ -9,6 +9,8 @@ const app = read("assets/app.js");
 const templeGallery = read("assets/temple-gallery.js");
 const videoUpdater = read("scripts/update-videos.mjs");
 const tinyfishAudit = read("scripts/tinyfish-audit.mjs");
+const tinyfishWorkflow = read(".github/workflows/tinyfish-qa.yml");
+const sreWorkflow = read(".github/workflows/sre-monitor.yml");
 const feed = JSON.parse(read("data/videos.json"));
 
 test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
@@ -152,4 +154,13 @@ test("TinyFish QA cannot report success when its API key is missing or the audit
   assert.match(tinyfishAudit, /TINYFISH_API_KEY is not configured/);
   assert.match(tinyfishAudit, /process\.exitCode\s*=\s*1/);
   assert.match(tinyfishAudit, /overall !== "PASS"/);
+});
+
+
+test("production and TinyFish checks still run after a YouTube feed refresh fails", () => {
+  for (const workflow of [tinyfishWorkflow, sreWorkflow]) {
+    assert.match(workflow, /workflow_run\.event == 'push'/);
+    assert.match(workflow, /workflow_run\.event == 'workflow_dispatch'/);
+    assert.doesNotMatch(workflow, /workflow_run\.conclusion == 'success'/);
+  }
 });

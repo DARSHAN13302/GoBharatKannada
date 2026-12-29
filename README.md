@@ -95,13 +95,13 @@ The repository now includes repeatable development, test, security and operation
 | `.github/workflows/e2e.yml` | Playwright browser checks on desktop Chromium and mobile emulation | Push, pull request, weekdays, manual |
 | `.github/workflows/codeql.yml` | CodeQL security analysis of JavaScript and GitHub Actions | Push, pull request, weekly, manual |
 | `.github/workflows/pages.yml` | RSS refresh, validation, GitHub Pages deployment and production smoke checks | Push, every six hours, manual |
-| `.github/workflows/sre-monitor.yml` | Production endpoint and content health checks after successful deployments | Successful deployment, manual |
-| `.github/workflows/tinyfish-qa.yml` | Weekly read-only AI browser audit using TinyFish | Weekly, manual |
+| `.github/workflows/sre-monitor.yml` | Production endpoint and content health checks after content-refresh runs, even when the YouTube feed fails | Content-refresh completion, every six hours, manual |
+| `.github/workflows/tinyfish-qa.yml` | Read-only AI browser audit using TinyFish | Weekly, manual, and after push/manual content-refresh runs |
 | `.github/dependabot.yml` | Weekly dependency and GitHub Actions update pull requests | Weekly |
 
 ### TinyFish AI browser QA
 
-The TinyFish workflow performs a read-only check of the public production website. It verifies visible content, key navigation, video-gallery behavior, the Subscribe and Live destination URLs, and common responsive/accessibility issues. The agent must not sign in, upload, publish, subscribe, change settings, or modify any account.
+The TinyFish workflow performs a read-only check of the public production website. It verifies visible content, key navigation, video-gallery behavior, the Subscribe and Live destination URLs, and common responsive/accessibility issues. The agent must not sign in, upload, publish, subscribe, change settings, or modify any account. The browser audit and SRE smoke check run after push/manual content-refresh workflows even when the YouTube feed request fails; website availability is checked independently from the feed provider.
 
 To enable the GitHub Actions integration:
 

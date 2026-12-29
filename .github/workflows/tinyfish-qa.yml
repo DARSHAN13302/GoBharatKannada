@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   browser-audit:
-    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch')
     name: Read-only AI browser audit
     runs-on: ubuntu-latest
     timeout-minutes: 15
