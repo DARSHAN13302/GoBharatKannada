@@ -66,7 +66,7 @@ img { max-width: 100%; }
 .scroll-cue { position: absolute; bottom: 120px; left: max(8.2vw, 28px); display: flex; align-items: center; gap: 9px; color: #d9d2c4; font-size: 7px; letter-spacing: .16em; writing-mode: horizontal-tb; }
 .scroll-cue span { width: 25px; height: 1px; background: #e6a13e; }
 .section-wrap { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
-.temple-section { position: relative; overflow: hidden; padding: 86px 0 76px; color: #f7f1e7; background: linear-gradient(115deg, #10130fef, #141b16f5), url("https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Virupaksha_Temple_-_Hampi_2022.jpg/960px-Virupaksha_Temple_-_Hampi_2022.jpg") center/cover; }
+.temple-section { position: relative; overflow: hidden; padding: 86px 0 76px; color: #f7f1e7; background: linear-gradient(115deg, #10130fef, #141b16f5), url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Virupaksha_Temple_Hampi.jpg/960px-Virupaksha_Temple_Hampi.jpg") center/cover; }
 .temple-section::after { content: ""; position: absolute; width: 460px; height: 460px; right: -190px; top: 70px; border: 1px solid #e9c18c24; border-radius: 50%; box-shadow: 0 0 0 45px #e9c18c0c, 0 0 0 90px #e9c18c08; pointer-events: none; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 25px; margin-bottom: 33px; position: relative; z-index: 1; }
 .section-heading .eyebrow { margin-bottom: 15px; }

@@ -13,7 +13,7 @@ This redesign uses the following Wikimedia Commons photographs. Images are loade
 | Destinations / live | [House Boat, Alappuzha, Kerala](https://commons.wikimedia.org/wiki/File:House_Boat,_Alappuzha,_Kerala.jpg) | Shameer Thajudeen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Destinations | [Pangong Tso](https://commons.wikimedia.org/wiki/File:Pangongtso.jpg) | HerrK | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
 | Destinations | [Harmandir Sahib / Golden Temple](https://commons.wikimedia.org/wiki/File:Harmandir_Sahib,_Golden_Temple.jpg) | Raavimohantydelhi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| Destinations | [Hawa Mahal, Jaipur](https://commons.wikimedia.org/wiki/File:Jaipur_hawa_mahal_photo.jpg) | Kosuruvrao | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Destinations | [Hawa Mahal - Jaipur, Rajasthan](https://commons.wikimedia.org/wiki/File:Hawa_Mahal_-_Jaipur,_Rajasthan.jpg) | Kishoregaru | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Channel panel | [Puneeth Rajkumar (2017)](https://commons.wikimedia.org/wiki/File:Puneeth_Rajkumar_(2017).jpg) | Fireye studio | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Channel avatar | [Darshan Thoogudeepa Kannada film actor](https://commons.wikimedia.org/wiki/File:Darshan_Thoogudeepa_kannada_film_actor.jpg) | Dasa darshan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
