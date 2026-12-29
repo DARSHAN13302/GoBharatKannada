@@ -12,7 +12,6 @@ const tinyfishAudit = read("scripts/tinyfish-audit.mjs");
 const tinyfishWorkflow = read(".github/workflows/tinyfish-qa.yml");
 const sreWorkflow = read(".github/workflows/sre-monitor.yml");
 const contentRefreshWorkflow = read(".github/workflows/pages.yml");
-const tinyfishWorkflow = read(".github/workflows/tinyfish-qa.yml");
 const feed = JSON.parse(read("data/videos.json"));
 
 test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
