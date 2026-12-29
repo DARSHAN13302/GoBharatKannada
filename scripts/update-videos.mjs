@@ -169,7 +169,7 @@ async function main() {
       throw new Error("The response does not look like a YouTube Atom feed.");
     }
 
-    const entries = [...xml.matchAll(/<entry\\b[\\s\\S]*?<\\/entry>/gi)].map((match) => match[0]);
+    const entries = [...xml.matchAll(/<entry\b[\s\S]*?<\/entry>/gi)].map((match) => match[0]);
     videos = entries.map((entry) => {
     const id = tagValue(entry, "yt:videoId") || tagValue(entry, "videoId");
     if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
