@@ -194,7 +194,7 @@ img { max-width: 100%; }
 .social-card-active:hover { border-color: #e8b875a8; background: #ffffff12; transform: translateY(-2px); }
 .social-card-pending { color: #a8a89d; border-style: dashed; background: #ffffff04; }
 .social-icon { width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; border: 1px solid #e4bd7a73; border-radius: 50%; color: #edbd77; }
-.social-icon svg { width: 18px; height: 18px; fill: currentColor; }
+.social-icon svg { display: block; width: 20px; height: 20px; flex: 0 0 20px; fill: #edbd77; color: #edbd77; overflow: visible; }
 .social-copy { min-width: 0; display: flex; flex: 1; flex-direction: column; gap: 4px; }
 .social-copy strong { color: #fff; font-size: 12px; }
 .social-copy small { color: #a9a99f; font-size: 8px; line-height: 1.5; }

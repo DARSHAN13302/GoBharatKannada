@@ -185,6 +185,8 @@ test("navigation, contact section and social destinations are accurate", async (
   await expect(page.locator(".channel-cover img")).toHaveCount(0);
   await expect(page.locator(".social-card-active")).toHaveCount(2);
   await expect(page.locator(".social-card-pending")).toHaveCount(4);
+  await expect(page.locator(".social-card .social-icon svg")).toHaveCount(6);
+  await expect(page.locator(".social-card .social-icon svg").first()).toBeVisible();
   await expect(page.locator('.social-card-active[href*="youtube.com/@GoBharatKannada"]')).toBeAttached();
   await expect(page.locator('.social-card-active[href*="github.com/DARSHAN13302/GoBharatKannada"]')).toBeAttached();
 });
