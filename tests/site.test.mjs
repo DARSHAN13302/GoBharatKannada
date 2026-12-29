@@ -132,5 +132,5 @@ test("four Veda cards are accessible, expandable and bilingual", () => {
   assert.equal([...html.matchAll(/<details class="veda-card">/g)].length, 4);
   assert.equal([...html.matchAll(/<summary class="veda-card-summary">/g)].length, 4);
   for (const name of ["Rigveda", "Yajurveda", "Samaveda", "Atharvaveda"]) assert.ok(html.includes(name));
-  assert.match(html, /dating and linguistic scholarship/);
+  assert.match(html, /layers and chronology are subjects of historical and linguistic scholarship/);
 });
