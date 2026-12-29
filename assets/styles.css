@@ -110,13 +110,23 @@ img { max-width: 100%; }
 .temple-lightbox-links a { color: #edb367; font-size: 8px; font-weight: 900; letter-spacing: .1em; }
 .temple-lightbox-links a:hover { color: #fff; }
 .vedas-section { padding: 82px 0 78px; background: #eee9dc; }
-.veda-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; }
-.veda-card { position: relative; min-height: 220px; padding: 22px 20px 19px; border: 1px solid #d7cebd; background: #f8f5ed; }
-.veda-number { position: absolute; top: 15px; right: 16px; color: #b1a48f; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.veda-interaction-hint { margin: 23px 0 -12px; color: #827867; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.veda-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-top: 30px; align-items: start; }
+.veda-card { min-width: 0; border: 1px solid #d7cebd; background: #f8f5ed; transition: border-color .2s, box-shadow .2s, background .2s; }
+.veda-card:hover, .veda-card[open] { border-color: #b8874e; background: #fffdf7; box-shadow: 0 12px 26px #47372012; }
+.veda-card-summary { position: relative; min-height: 188px; padding: 22px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; list-style: none; cursor: pointer; }
+.veda-card-summary::-webkit-details-marker { display: none; }
+.veda-card-summary:focus-visible { outline: 3px solid #b8874e; outline-offset: 3px; }
+.veda-number { position: absolute; top: 15px; right: 16px; color: #9c907b; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
 .veda-symbol { width: 43px; height: 43px; display: grid; place-items: center; margin-bottom: 15px; border: 1px solid #c68b42; border-radius: 50%; color: #9b612b; font-family: "Noto Sans Kannada", sans-serif; font-size: 20px; font-weight: 800; }
-.veda-card h3 { margin: 0 0 2px; color: #20231d; font-family: "Noto Sans Kannada", sans-serif; font-size: 17px; }
-.veda-card > strong { color: #a36b30; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-.veda-card p { margin: 12px 0 0; color: #696a60; font-size: 10px; line-height: 1.7; }
+.veda-card-title { display: flex; flex-direction: column; gap: 3px; }
+.veda-kannada { color: #20231d; font-family: "Noto Sans Kannada", sans-serif; font-size: 17px; font-weight: 800; }
+.veda-card-title strong { color: #a36b30; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.veda-expand-icon { position: absolute; right: 17px; bottom: 16px; width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid #d7c4a8; border-radius: 50%; color: #9b612b; font-size: 17px; line-height: 1; transition: transform .2s; }
+.veda-card[open] .veda-expand-icon { transform: rotate(45deg); }
+.veda-card-detail { padding: 0 20px 19px; border-top: 1px solid #e4dccd; }
+.veda-card-detail p { margin: 12px 0 0; color: #55564e; font-size: 10px; line-height: 1.8; }
+.veda-card-detail p[lang="kn"] { color: #786448; font-family: "Noto Sans Kannada", sans-serif; font-size: 10px; }
 .veda-footnote { margin: 19px 0 8px; color: #777366; font-size: 8px; line-height: 1.7; }
 .veda-channel-link { display: inline-flex; margin-top: 10px; }
 .videos-section { padding: 88px 0 90px; background: #f8f5ed; }
@@ -192,6 +202,8 @@ img { max-width: 100%; }
 .social-card { min-width: 0; min-height: 82px; padding: 15px 16px; display: flex; align-items: center; gap: 13px; border: 1px solid #ffffff2b; background: #ffffff08; color: #f8f3e9; }
 .social-card-active { transition: background .2s, border-color .2s, transform .2s; }
 .social-card-active:hover { border-color: #e8b875a8; background: #ffffff12; transform: translateY(-2px); }
+.social-card-active:focus-visible { outline: 3px solid #e8b875; outline-offset: 3px; }
+.social-card-active:active { transform: translateY(0); }
 .social-card-pending { color: #a8a89d; border-style: dashed; background: #ffffff04; }
 .social-icon { width: 37px; height: 37px; flex: 0 0 37px; display: grid; place-items: center; border: 1px solid #e4bd7a73; border-radius: 50%; color: #edbd77; }
 .social-icon svg { display: block; width: 20px; height: 20px; flex: 0 0 20px; fill: #edbd77; color: #edbd77; overflow: visible; }
