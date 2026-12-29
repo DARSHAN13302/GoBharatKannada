@@ -202,3 +202,21 @@ test("navigation, contact section and social destinations are accurate", async (
   await firstVeda.locator("summary").click();
   await expect(firstVeda).not.toHaveAttribute("open", "");
 });
+
+
+test("desktop header navigation is keyboard operable", async ({ page }) => {
+  await mockVideoFeed(page);
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  await page.locator(".brand").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('#primary-nav a[href="#home"]')).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('#primary-nav a[href="#temples"]')).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('#primary-nav a[href="#vedas"]')).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.locator('#primary-nav a[href="#videos"]')).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#videos$/);
+});
