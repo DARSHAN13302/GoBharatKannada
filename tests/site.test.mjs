@@ -181,7 +181,7 @@ test("TinyFish only upgrades extraction gaps with repository source and E2E proo
   assert.match(tinyfishAudit, /keyboard_navigation/);
   assert.match(tinyfishAudit, /desktop header navigation is keyboard operable/);
   assert.match(tinyfishAudit, /mobile navigation opens, navigates and closes/);
-  assert.match(tinyfishAudit, /check.status === "NOT_VERIFIED"/);
+  assert.ok(tinyfishAudit.includes('["NOT_VERIFIED", "FAIL"].includes(check.status)'));
   assert.match(tinyfishAudit, /FAIL only when checked-in source and passing browser regression tests conclusively prove/);
   assert.match(tinyfishAudit, /name.includes("document_language_kannada")/);
   assert.match(tinyfishAudit, /name.includes("accessibility_lang_attribute")/);
