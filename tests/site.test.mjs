@@ -164,7 +164,7 @@ test("Vercel production verification runs even when YouTube feed refresh fails",
   assert.match(contentRefreshWorkflow, /id: youtube_refresh/);
   assert.match(contentRefreshWorkflow, /continue-on-error: true/);
   assert.ok(contentRefreshWorkflow.includes("YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}"));
-  assert.match(contentRefreshWorkflow, /if: always\\(\\)/);
+  assert.ok(contentRefreshWorkflow.includes("if: always()"));
   assert.ok(contentRefreshWorkflow.includes("steps.content.outputs.commit || github.sha"));
   assert.match(contentRefreshWorkflow, /FEED_REFRESH_OUTCOME/);
 });
