@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-
 const html = read("index.html");
 const css = read("assets/styles.css");
 const app = read("assets/app.js");
@@ -22,14 +21,11 @@ test("homepage contains Kannada language, responsive metadata and a canonical UR
 test("navigation anchors resolve to existing page sections", () => {
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   const fragments = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
-  for (const fragment of fragments) {
-    assert.ok(ids.has(fragment), `Missing in-page target: #${fragment}`);
-  }
+  for (const fragment of fragments) assert.ok(ids.has(fragment), `Missing in-page target: #${fragment}`);
 });
 
 test("local stylesheets, scripts and favicon exist", () => {
-  const localReferences = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)]
-    .map((match) => match[1]);
+  const localReferences = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((match) => match[1]);
   for (const reference of localReferences) {
     const path = new URL(`../${reference.slice(2)}`, import.meta.url);
     assert.ok(existsSync(path), `Missing local asset: ${reference}`);
@@ -41,25 +37,32 @@ test("external links use HTTPS and new tabs are protected", () => {
   for (const attributes of anchors) {
     const href = attributes.match(/\bhref="([^"]+)"/i)?.[1];
     if (href?.startsWith("http")) assert.ok(href.startsWith("https://"), `Non-HTTPS link: ${href}`);
-    if (/\btarget="_blank"/i.test(attributes)) {
-      assert.match(attributes, /\brel="[^"]*noopener[^"]*"/i, `Missing noopener for: ${href}`);
-    }
+    if (/\btarget="_blank"/i.test(attributes)) assert.match(attributes, /\brel="[^"]*noopener[^"]*"/i, `Missing noopener for: ${href}`);
     assert.doesNotMatch(attributes, /\bhref="\s*javascript:/i);
   }
+});
+
+test("the India travel sections and their landmark images are present", () => {
+  for (const id of ["home", "temples", "destinations", "videos", "live", "about"]) assert.match(html, new RegExp(`id="${id}"`));
+  assert.match(html, /Taj_Mahal_in_Morning_Light/);
+  assert.match(html, /Virupaksha_Temple/);
+  assert.match(html, /Meenakshi_Amman/);
+  assert.match(html, /KONARK_OR_SUN_TEMPLE/);
+  assert.match(html, /Puneeth_Rajkumar/);
+  assert.match(html, /Darshan_Thoogudeepa/);
+  assert.match(html, /loading="lazy"/);
 });
 
 test("the YouTube channel identity and subscription entry point are present", () => {
   assert.match(html, /youtube\.com\/@GoBharatKannada/);
   assert.match(html, /sub_confirmation=1/);
   assert.match(html, /youtube\.com\/@GoBharatKannada\/live/);
-  assert.match(html, /studio\.youtube\.com\/channel\//);
 });
 
 test("video feed has a valid shape and safe YouTube destinations", () => {
   assert.equal(feed.channelId, "UCbm61Ud8x5s-zqD_wPq0eyg");
   assert.ok(Array.isArray(feed.videos));
   assert.ok(feed.videos.length <= 15);
-
   for (const video of feed.videos) {
     assert.match(video.id, /^[A-Za-z0-9_-]{11}$/);
     assert.equal(video.url, `https://www.youtube.com/watch?v=${video.id}`);
@@ -75,7 +78,8 @@ test("video rendering uses text nodes rather than injecting uploaded titles as H
 });
 
 test("responsive and reduced-motion styles are present", () => {
-  assert.match(css, /@media\s*\(max-width:\s*680px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*430px\)/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
 });
 

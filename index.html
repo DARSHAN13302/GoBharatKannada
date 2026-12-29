@@ -3,180 +3,246 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#101b2a">
-  <meta name="description" content="ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ — Explore India's travel destinations, history, heritage, culture, food and stories with GoBharat Kannada.">
+  <meta name="theme-color" content="#11110f">
+  <meta name="description" content="ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ — Explore India's temples, heritage, travel destinations, culture and stories with GoBharat Kannada.">
   <meta name="build-commit" content="__BUILD_COMMIT__">
   <meta name="build-branch" content="__BUILD_BRANCH__">
   <meta name="build-time" content="__BUILD_TIME__">
-  <meta name="twitter:card" content="summary">
-  <meta property="og:image:alt" content="GoBharat Kannada brand mark">
-  <meta name="keywords" content="GoBharat Kannada, Explore India in Kannada, Karnataka travel, Indian history Kannada, Indian culture, heritage, tourism">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GoBharat Kannada | ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ">
-  <meta property="og:description" content="Explore India in Kannada — places, people, history, heritage, culture and stories.">
+  <meta property="og:title" content="GoBharat Kannada | Endless Discovery">
+  <meta property="og:description" content="Explore India in Kannada — temples, travel, heritage, culture and stories.">
   <meta property="og:url" content="https://go-bharat-kannada.vercel.app/">
-  <meta property="og:image" content="https://go-bharat-kannada.vercel.app/favicon.svg">
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/d/d0/Taj_Mahal_in_Morning_Light.jpg">
+  <meta property="og:image:alt" content="Taj Mahal in warm morning light">
+  <meta name="keywords" content="GoBharat Kannada, Explore India in Kannada, Karnataka travel, Indian temples, Indian history Kannada, heritage, tourism">
   <link rel="canonical" href="https://go-bharat-kannada.vercel.app/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://thumb.wikimedia.org">
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/styles.css">
-  <title>GoBharat Kannada | ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ</title>
+  <title>GoBharat Kannada | Endless Discovery</title>
 </head>
 <body>
   <div class="announcement">
     <span class="announcement-dot" aria-hidden="true"></span>
     <span>ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ</span>
     <span class="announcement-divider">/</span>
-    <span>Explore India. Discover stories.</span>
+    <span>Explore India · Discover stories</span>
   </div>
 
   <header class="site-header">
     <a class="brand" href="#home" aria-label="GoBharat Kannada home">
-      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="brand-copy">
-        <strong>GoBharat <em>Kannada</em></strong>
-        <small>ಭಾರತದ ಕಥೆಗಳು, ಕನ್ನಡದ ಧ್ವನಿಯಲ್ಲಿ</small>
-      </span>
+      <span class="brand-mark" aria-hidden="true">GB</span>
+      <span class="brand-copy"><strong>GoBharat<span>Kannada</span></strong><small>THE STORIES OF INDIA</small></span>
     </a>
     <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-      <a href="#home">ಮುಖಪುಟ <span>Home</span></a>
-      <a href="#videos">ವೀಡಿಯೊಗಳು <span>Videos</span></a>
-      <a href="#live">ಲೈವ್ <span>Live</span></a>
-      <a href="#about">ನಮ್ಮ ಬಗ್ಗೆ <span>About</span></a>
+      <a href="#home">Home</a>
+      <a href="#temples">Temples</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#videos">Videos</a>
+      <a href="#about">About</a>
       <a class="nav-subscribe" href="https://www.youtube.com/@GoBharatKannada?sub_confirmation=1" target="_blank" rel="noopener">Subscribe ↗</a>
     </nav>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow"><span class="eyebrow-line"></span> NAMMA BHARATA · ನಮ್ಮ ಭಾರತ</p>
-        <h1>ನಮ್ಮ ಭಾರತ.<br><span>ನಮ್ಮ ಭಾಷೆ.</span><br>ಅನಂತ ಕಥೆಗಳು.</h1>
-        <p class="hero-description">ಭಾರತದ ಇತಿಹಾಸ, ಪರಂಪರೆ, ಪ್ರವಾಸಿ ತಾಣಗಳು, ಸಂಸ್ಕೃತಿ ಮತ್ತು ಆಹಾರದ ಅದ್ಭುತ ಜಗತ್ತನ್ನು ಕನ್ನಡದಲ್ಲಿ ಅನ್ವೇಷಿಸೋಣ.</p>
-        <p class="hero-english">Explore India's places, people, heritage and untold stories — one Kannada story at a time.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="https://www.youtube.com/@GoBharatKannada?sub_confirmation=1" target="_blank" rel="noopener"><span class="play-icon">▶</span> ಚಾನೆಲ್ Subscribe</a>
-          <a class="button button-ghost" href="#videos">ಇತ್ತೀಚಿನ ವೀಡಿಯೊಗಳು <span>↓</span></a>
+      <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1280px-Taj_Mahal_in_Morning_Light.jpg" alt="" fetchpriority="high" decoding="async">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> INDIA · BHARATA · ನಮ್ಮ ಭಾರತ</p>
+          <h1>ENDLESS<br><span>DISCOVERY</span></h1>
+          <p class="hero-kannada">ಭಾರತದ ಪ್ರತಿಯೊಂದು ದಾರಿಯಲ್ಲೂ ಒಂದು ಕಥೆ.</p>
+          <p class="hero-description">ಕನ್ನಡದಲ್ಲಿ ಭಾರತದ ದೇವಾಲಯಗಳು, ಪ್ರವಾಸಿ ತಾಣಗಳು, ಇತಿಹಾಸ, ಪರಂಪರೆ ಮತ್ತು ಜನಜೀವನವನ್ನು ಅನ್ವೇಷಿಸೋಣ.</p>
+          <p class="hero-english">From Karnataka to every corner of India — come discover the places, people and stories that bring our country to life.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#destinations">EXPLORE INDIA <span>↗</span></a>
+            <a class="button button-ghost" href="https://www.youtube.com/@GoBharatKannada/videos" target="_blank" rel="noopener"><span class="button-play">▶</span> WATCH VIDEOS</a>
+          </div>
         </div>
-        <div class="hero-proof">
-          <span class="proof-icon">🇮🇳</span>
-          <span>ಕನ್ನಡದಲ್ಲಿ ಭಾರತವನ್ನು ತಿಳಿಯೋಣ</span>
-          <span class="proof-divider">•</span>
-          <span>Learn. Explore. Celebrate.</span>
+        <div class="hero-side-note">
+          <span class="side-index">01 / 04</span>
+          <span class="side-rule"></span>
+          <p><strong>INDIA</strong><br>One land. Many worlds.<br>Stories in Kannada.</p>
         </div>
       </div>
-      <div class="hero-art" aria-label="Abstract Indian tricolour-inspired artwork">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-sun"></div>
-        <div class="art-land art-land-back"></div>
-        <div class="art-land art-land-front"></div>
-        <div class="art-monument">
-          <div class="monument-dome"></div>
-          <div class="monument-spire"></div>
-          <div class="monument-body"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="monument-base"></div>
+      <div class="hero-bottom">
+        <span class="hero-caption">AGRA · UTTAR PRADESH · INDIA</span>
+        <div class="hero-stats">
+          <div><strong>28</strong><span>STATES</span></div>
+          <div><strong>8</strong><span>UNION TERRITORIES</span></div>
+          <div><strong>1</strong><span>INCREDIBLE INDIA</span></div>
         </div>
-        <div class="art-caption"><span>01 / INFINITE INDIA</span><strong>ಭಾರತದ ವೈವಿಧ್ಯತೆ</strong></div>
       </div>
-      <div class="hero-bottom-rule"><span></span><span></span><span></span></div>
+      <a class="scroll-cue" href="#temples" aria-label="Scroll to temples"><span></span> SCROLL TO EXPLORE</a>
     </section>
 
-    <section class="intro-strip" aria-label="Channel themes">
-      <div><span class="strip-number">01</span><strong>ಇತಿಹಾಸ</strong><small>HISTORY</small></div>
-      <div><span class="strip-number">02</span><strong>ಪರಂಪರೆ</strong><small>HERITAGE</small></div>
-      <div><span class="strip-number">03</span><strong>ಪ್ರವಾಸ</strong><small>TRAVEL</small></div>
-      <div><span class="strip-number">04</span><strong>ಸಂಸ್ಕೃತಿ</strong><small>CULTURE</small></div>
-      <div><span class="strip-number">05</span><strong>ಆಹಾರ</strong><small>FOOD</small></div>
+    <section class="temple-section" id="temples">
+      <div class="section-wrap">
+        <div class="section-heading light-heading">
+          <div>
+            <p class="eyebrow"><span></span> SACRED INDIA · ಪವಿತ್ರ ಭಾರತ</p>
+            <h2>ದೇವಾಲಯಗಳ <em>ವೈಭವ.</em></h2>
+            <p class="section-subtitle">Five remarkable places. Centuries of art, faith and architecture.</p>
+          </div>
+          <span class="section-number">01 — HERITAGE</span>
+        </div>
+        <div class="temple-grid">
+          <article class="temple-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Virupaksha_Temple_-_Hampi_2022.jpg/960px-Virupaksha_Temple_-_Hampi_2022.jpg" alt="Virupaksha Temple at Hampi, Karnataka" loading="lazy" decoding="async">
+            <div class="temple-info"><span>KARNATAKA</span><h3>ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ</h3><small>Virupaksha · Hampi</small></div>
+          </article>
+          <article class="temple-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Meenakshi_Amman_temple_in_Madurai.JPG/960px-Meenakshi_Amman_temple_in_Madurai.JPG" alt="Meenakshi Amman Temple gopuram in Madurai" loading="lazy" decoding="async">
+            <div class="temple-info"><span>TAMIL NADU</span><h3>ಮೀನಾಕ್ಷಿ ಅಮ್ಮನ್</h3><small>Meenakshi · Madurai</small></div>
+          </article>
+          <article class="temple-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Brihadeeswara_Temple_in_thanjavur.jpg" alt="Brihadeeswara Temple in Thanjavur at night" loading="lazy" decoding="async">
+            <div class="temple-info"><span>TAMIL NADU</span><h3>ಬೃಹದೀಶ್ವರ ದೇವಾಲಯ</h3><small>Brihadeeswara · Thanjavur</small></div>
+          </article>
+          <article class="temple-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/KONARK_OR_SUN_TEMPLE.jpg/960px-KONARK_OR_SUN_TEMPLE.jpg" alt="Konark Sun Temple stone architecture in Odisha" loading="lazy" decoding="async">
+            <div class="temple-info"><span>ODISHA</span><h3>ಸೂರ್ಯ ದೇವಾಲಯ</h3><small>Sun Temple · Konark</small></div>
+          </article>
+          <article class="temple-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Somnath_Temple_Gujarat.jpg/960px-Somnath_Temple_Gujarat.jpg" alt="Somnath Temple on the coast of Gujarat" loading="lazy" decoding="async">
+            <div class="temple-info"><span>GUJARAT</span><h3>ಸೋಮನಾಥ ದೇವಾಲಯ</h3><small>Somnath · Veraval</small></div>
+          </article>
+        </div>
+        <p class="section-footnote">Temple photographs are credited in the repository's IMAGE-CREDITS.md.</p>
+      </div>
     </section>
 
-    <section class="videos-section section-shell" id="videos">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> WATCH & DISCOVER</p>
-          <h2>ಹೊಸ ಕಥೆಗಳು <span>ನಿಮಗಾಗಿ.</span></h2>
-          <p class="section-subtitle">ಇತ್ತೀಚಿನ YouTube ವೀಡಿಯೊಗಳು · Latest uploads from our channel</p>
+    <section class="destinations-section" id="destinations">
+      <div class="section-wrap">
+        <div class="section-heading dark-heading">
+          <div>
+            <p class="eyebrow dark-eyebrow"><span></span> JOURNEYS ACROSS INDIA · ಪ್ರವಾಸ</p>
+            <h2>ನಕ್ಷೆಯಾಚೆಗಿನ <em>ಅನುಭವ.</em></h2>
+            <p class="section-subtitle">Mountains, palaces, rivers and coastlines — choose your next story.</p>
+          </div>
+          <span class="section-number">02 — DESTINATIONS</span>
         </div>
-        <a class="text-link" href="https://www.youtube.com/@GoBharatKannada/videos" target="_blank" rel="noopener">ಎಲ್ಲಾ ವೀಡಿಯೊಗಳು <span>↗</span></a>
+        <div class="destination-grid">
+          <article class="destination-card destination-large">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/House_Boat%2C_Alappuzha%2C_Kerala.jpg/960px-House_Boat%2C_Alappuzha%2C_Kerala.jpg" alt="Houseboat cruising through Kerala backwaters" loading="lazy" decoding="async">
+            <div class="destination-overlay"><span>01 · WATERWAYS</span><h3>ಕೇರಳದ ಹಿನ್ನೀರು</h3><p>Kerala Backwaters · Alappuzha</p></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Pangongtso.jpg/1280px-Pangongtso.jpg" alt="Pangong Tso lake and mountains in Ladakh" loading="lazy" decoding="async">
+            <div class="destination-overlay"><span>02 · HIMALAYAS</span><h3>ಪ್ಯಾಂಗಾಂಗ್ ಸರೋವರ</h3><p>Pangong Tso · Ladakh</p></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Harmandir_Sahib%2C_Golden_Temple.jpg/960px-Harmandir_Sahib%2C_Golden_Temple.jpg" alt="Harmandir Sahib, the Golden Temple in Amritsar" loading="lazy" decoding="async">
+            <div class="destination-overlay"><span>03 · SPIRITUAL HERITAGE</span><h3>ಸ್ವರ್ಣ ಮಂದಿರ</h3><p>Golden Temple · Amritsar</p></div>
+          </article>
+          <article class="destination-card">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Jaipur_hawa_mahal_photo.jpg/960px-Jaipur_hawa_mahal_photo.jpg" alt="Hawa Mahal palace facade in Jaipur, Rajasthan" loading="lazy" decoding="async">
+            <div class="destination-overlay"><span>04 · ROYAL RAJASTHAN</span><h3>ಗಾಳಿಯ ಅರಮನೆ</h3><p>Hawa Mahal · Jaipur</p></div>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="video-tools">
-        <label class="search-box" for="video-search">
-          <span aria-hidden="true">⌕</span>
-          <input id="video-search" type="search" placeholder="ವೀಡಿಯೊ ಹುಡುಕಿ / Search videos" aria-label="ವೀಡಿಯೊ ಹುಡುಕಿ / Search videos" autocomplete="off">
-        </label>
-        <p class="feed-status" id="feed-status" aria-live="polite">ವೀಡಿಯೊಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</p>
+    <section class="videos-section" id="videos">
+      <div class="section-wrap">
+        <div class="section-heading dark-heading">
+          <div>
+            <p class="eyebrow dark-eyebrow"><span></span> WATCH & DISCOVER</p>
+            <h2>ಹೊಸ ಕಥೆಗಳು <em>ನಿಮಗಾಗಿ.</em></h2>
+            <p class="section-subtitle">ಇತ್ತೀಚಿನ YouTube ವೀಡಿಯೊಗಳು · Latest uploads from our channel</p>
+          </div>
+          <a class="text-link" href="https://www.youtube.com/@GoBharatKannada/videos" target="_blank" rel="noopener">ALL VIDEOS ↗</a>
+        </div>
+        <div class="video-tools">
+          <label class="search-box" for="video-search"><span aria-hidden="true">⌕</span><input id="video-search" type="search" placeholder="ವೀಡಿಯೊ ಹುಡುಕಿ / Search videos" aria-label="Search GoBharat Kannada videos" autocomplete="off"></label>
+          <p class="feed-status" id="feed-status" aria-live="polite">ವೀಡಿಯೊಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</p>
+        </div>
+        <div class="video-grid" id="video-grid" aria-live="polite">
+          <div class="video-placeholder"><span></span><span></span><span></span></div>
+          <div class="video-placeholder"><span></span><span></span><span></span></div>
+          <div class="video-placeholder"><span></span><span></span><span></span></div>
+        </div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon">▶</div>
+          <h3>ಹೊಸ ವೀಡಿಯೊಗಳು ಶೀಘ್ರದಲ್ಲೇ!</h3>
+          <p>ಈಗಲೇ ನಮ್ಮ YouTube ಚಾನೆಲ್‌ನಲ್ಲಿ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ.</p>
+          <a class="button button-dark" href="https://www.youtube.com/@GoBharatKannada/videos" target="_blank" rel="noopener">WATCH ON YOUTUBE ↗</a>
+        </div>
+        <p class="feed-note">Public YouTube feed · Automatically refreshed every six hours.</p>
       </div>
-
-      <div class="video-grid" id="video-grid" aria-live="polite">
-        <div class="video-placeholder"><span></span><span></span><span></span></div>
-        <div class="video-placeholder"><span></span><span></span><span></span></div>
-        <div class="video-placeholder"><span></span><span></span><span></span></div>
-      </div>
-      <div class="empty-state" id="empty-state" hidden>
-        <div class="empty-icon">▶</div>
-        <h3>ಹೊಸ ವೀಡಿಯೊಗಳು ಶೀಘ್ರದಲ್ಲೇ!</h3>
-        <p>ಈಗಲೇ ನಮ್ಮ YouTube ಚಾನೆಲ್‌ನಲ್ಲಿ ವೀಡಿಯೊಗಳನ್ನು ವೀಕ್ಷಿಸಿ.</p>
-        <a class="button button-dark" href="https://www.youtube.com/@GoBharatKannada/videos" target="_blank" rel="noopener">Watch on YouTube ↗</a>
-      </div>
-      <p class="feed-note">ವೀಡಿಯೊ ಪಟ್ಟಿ ಸಾರ್ವಜನಿಕ YouTube feed ಮೂಲಕ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ನವೀಕರಿಸಲಾಗುತ್ತದೆ. <span>Video list refreshes automatically.</span></p>
     </section>
 
     <section class="live-section" id="live">
-      <div class="live-pattern" aria-hidden="true"></div>
+      <img class="live-bg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/House_Boat%2C_Alappuzha%2C_Kerala.jpg/960px-House_Boat%2C_Alappuzha%2C_Kerala.jpg" alt="" loading="lazy" decoding="async">
+      <div class="live-overlay" aria-hidden="true"></div>
       <div class="live-copy">
-        <p class="eyebrow live-eyebrow"><span class="live-indicator"></span> JOIN THE JOURNEY</p>
-        <h2>ನೇರ ಪ್ರಸಾರದಲ್ಲಿ<br><span>ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.</span></h2>
+        <p class="eyebrow"><span></span> JOIN THE JOURNEY</p>
+        <h2>ನೇರ ಪ್ರಸಾರದಲ್ಲಿ<br><em>ನಮ್ಮೊಂದಿಗೆ ಸೇರಿ.</em></h2>
         <p>ಲೈವ್ ಕಾರ್ಯಕ್ರಮಗಳು, ಹೊಸ ಅಪ್‌ಡೇಟ್‌ಗಳು ಮತ್ತು ಸಮುದಾಯದೊಂದಿಗೆ ಸಂಪರ್ಕದಲ್ಲಿರಿ.</p>
         <p class="live-english">Join GoBharat Kannada on YouTube for live streams and channel updates.</p>
-        <a class="button button-light" href="https://www.youtube.com/@GoBharatKannada/live" target="_blank" rel="noopener">YouTube Live ತೆರೆಯಿರಿ <span>↗</span></a>
+        <a class="button button-primary" href="https://www.youtube.com/@GoBharatKannada/live" target="_blank" rel="noopener">OPEN YOUTUBE LIVE ↗</a>
       </div>
       <div class="live-card">
-        <div class="live-card-top"><span class="live-tag"><i></i> LIVE ON YOUTUBE</span><span class="live-card-mark">GBK / 02</span></div>
-        <div class="live-visual">
-          <div class="live-ring ring-a"></div><div class="live-ring ring-b"></div>
-          <div class="live-play">▶</div>
-          <span class="live-visual-label">ಭಾರತದ ಜೊತೆ ಸಂಪರ್ಕದಲ್ಲಿರಿ</span>
-        </div>
-        <div class="live-card-bottom"><strong>GoBharat Kannada</strong><span>Official YouTube channel <b>↗</b></span></div>
+        <span class="live-tag"><i></i> GO BHARAT KANNADA · LIVE</span>
+        <div class="live-play">▶</div>
+        <strong>ಭಾರತದ ಜೊತೆ ಸಂಪರ್ಕದಲ್ಲಿರಿ</strong>
+        <small>Stay connected with the channel</small>
       </div>
     </section>
 
-    <section class="about-section section-shell" id="about">
-      <div class="about-symbol" aria-hidden="true"><span>🇮🇳</span><i></i></div>
-      <div class="about-copy">
-        <p class="eyebrow dark-eyebrow"><span class="eyebrow-line"></span> OUR PURPOSE</p>
-        <h2>ಭಾರತವನ್ನು ತಿಳಿಯೋಣ.<br><span>ಕನ್ನಡದಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳೋಣ.</span></h2>
-        <p>GoBharat Kannada ಭಾರತದ ವೈವಿಧ್ಯಮಯ ತಾಣಗಳು, ಇತಿಹಾಸ, ಪರಂಪರೆ, ಸಂಸ್ಕೃತಿ, ಆಹಾರ ಮತ್ತು ಕುತೂಹಲಕಾರಿ ಕಥೆಗಳನ್ನು ಕನ್ನಡದಲ್ಲಿ ಪರಿಚಯಿಸುವ ಚಾನೆಲ್.</p>
-        <p class="about-english">A Kannada-language journey through India's diversity — made for curious minds and lifelong explorers.</p>
-        <a class="text-link" href="https://www.youtube.com/@GoBharatKannada" target="_blank" rel="noopener">Explore the channel <span>↗</span></a>
+    <section class="about-section" id="about">
+      <div class="section-wrap">
+        <div class="section-heading dark-heading">
+          <div>
+            <p class="eyebrow dark-eyebrow"><span></span> OUR CHANNEL · ನಮ್ಮ ಚಾನೆಲ್</p>
+            <h2>ಭಾರತದ ಕಥೆಗಳು,<br><em>ಕನ್ನಡದ ಧ್ವನಿಯಲ್ಲಿ.</em></h2>
+            <p class="section-subtitle">A Kannada-first journey through every corner of India.</p>
+          </div>
+          <span class="section-number">03 — ABOUT US</span>
+        </div>
+        <div class="channel-panel">
+          <div class="channel-cover">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Puneeth_Rajkumar_%282017%29.jpg/960px-Puneeth_Rajkumar_%282017%29.jpg" alt="Full portrait of Kannada actor Puneeth Rajkumar, photographed in 2017" loading="lazy" decoding="async">
+            <div class="cover-shade"></div>
+            <div class="cover-caption"><span>A TRIBUTE TO KARNATAKA'S BELOVED ICON</span><strong>ಪುನೀತ್ ರಾಜ್‌ಕುಮಾರ್</strong><small>PUNEETH RAJKUMAR</small></div>
+          </div>
+          <div class="channel-details">
+            <img class="channel-avatar" src="https://upload.wikimedia.org/wikipedia/commons/0/01/Darshan_Thoogudeepa_kannada_film_actor.jpg" alt="Darshan Thoogudeepa, known to fans as D Boss" loading="lazy" decoding="async">
+            <div class="channel-identity">
+              <h3>GoBharat Kannada</h3>
+              <p>@GoBharatKannada · Kannada travel & knowledge</p>
+              <p class="channel-description">From Karnataka to every state, union territory, island, city and village — discover India's geography, tourism, railways, history, heritage, culture, current affairs, education, science, agriculture, economy and achievements, all in Kannada.</p>
+              <div class="channel-tags"><span>ಕನ್ನಡ</span><span>TRAVEL</span><span>HISTORY</span><span>CULTURE</span><span>LIVE</span></div>
+              <a class="button button-dark" href="https://www.youtube.com/@GoBharatKannada?sub_confirmation=1" target="_blank" rel="noopener">SUBSCRIBE TO THE CHANNEL ↗</a>
+            </div>
+          </div>
+        </div>
+        <p class="channel-note">Primary language: Kannada · English subtitles where applicable · Informative videos, Shorts and LIVE. Actor portraits are visual tributes only; GoBharat Kannada is an independent channel with no implied endorsement or affiliation.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-main">
-      <a class="brand footer-brand" href="#home">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>GoBharat <em>Kannada</em></strong><small>ಭಾರತದ ಕಥೆಗಳು, ಕನ್ನಡದ ಧ್ವನಿಯಲ್ಲಿ</small></span>
-      </a>
-      <p>ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ.<br><span>Explore India in Kannada.</span></p>
+      <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">GB</span><span class="brand-copy"><strong>GoBharat<span>Kannada</span></strong><small>THE STORIES OF INDIA</small></span></a>
+      <p>ಭಾರತವನ್ನು ಅನ್ವೇಷಿಸೋಣ.<br><span>Come, let's explore India!</span></p>
       <div class="footer-actions">
         <a href="https://www.youtube.com/@GoBharatKannada?sub_confirmation=1" target="_blank" rel="noopener">Subscribe ↗</a>
         <a href="https://www.youtube.com/@GoBharatKannada/live" target="_blank" rel="noopener">Watch Live ↗</a>
-        <a href="https://studio.youtube.com/channel/UCbm61Ud8x5s-zqD_wPq0eyg/videos/upload" target="_blank" rel="noopener">Creator Studio ↗</a>
+        <a href="https://github.com/DARSHAN13302/GoBharatKannada" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="footer-bottom"><span>© <span id="year"></span> GoBharat Kannada. All rights reserved.</span><span>Made with ♥ for Bharat</span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> GoBharat Kannada. All rights reserved.</span><a href="./IMAGE-CREDITS.md">Image credits</a><span>Made with ♥ for Bharat</span></div>
   </footer>
-
   <script src="./assets/app.js" defer></script>
 </body>
 </html>
