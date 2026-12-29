@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://commons.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#11110f">
   <meta name="description" content="ಕನ್ನಡದಲ್ಲಿ ಭಾರತ ಅನ್ವೇಷಣೆ — Explore India's temples, heritage, travel destinations, culture and stories with GoBharat Kannada.">
@@ -22,6 +22,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://commons.wikimedia.org">
   <link rel="preconnect" href="https://thumb.wikimedia.org">
   <link rel="preconnect" href="https://upload.wikimedia.org">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -54,7 +55,7 @@
 
   <main>
     <section class="hero" id="home">
-      <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1280px-Taj_Mahal_in_Morning_Light.jpg" alt="" fetchpriority="high" decoding="async">
+      <img class="hero-image" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1920px-Taj_Mahal_in_Morning_Light.jpg" srcset="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1280px-Taj_Mahal_in_Morning_Light.jpg 1280w, https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1920px-Taj_Mahal_in_Morning_Light.jpg 1920w" sizes="100vw" alt="Taj Mahal in Agra, photographed in high resolution" fetchpriority="high" decoding="async">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
@@ -91,35 +92,53 @@
           <div>
             <p class="eyebrow"><span></span> SACRED INDIA · ಪವಿತ್ರ ಭಾರತ</p>
             <h2>ದೇವಾಲಯಗಳ <em>ವೈಭವ.</em></h2>
-            <p class="section-subtitle">Five remarkable places. Centuries of art, faith and architecture.</p>
+            <p class="section-subtitle">An expanding wall of individual temple photographs from across India. Every tile is a separate image — never a collage.</p>
           </div>
-          <span class="section-number">01 — HERITAGE</span>
+          <span class="section-number">01 — PHOTO ARCHIVE</span>
         </div>
-        <div class="temple-grid">
-          <article class="temple-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Virupaksha_Temple_-_Hampi_2022.jpg/960px-Virupaksha_Temple_-_Hampi_2022.jpg" alt="Virupaksha Temple at Hampi, Karnataka" loading="lazy" decoding="async">
-            <div class="temple-info"><span>KARNATAKA</span><h3>ವಿರೂಪಾಕ್ಷ ದೇವಾಲಯ</h3><small>Virupaksha · Hampi</small></div>
-          </article>
-          <article class="temple-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Meenakshi_Amman_temple_in_Madurai.JPG/960px-Meenakshi_Amman_temple_in_Madurai.JPG" alt="Meenakshi Amman Temple gopuram in Madurai" loading="lazy" decoding="async">
-            <div class="temple-info"><span>TAMIL NADU</span><h3>ಮೀನಾಕ್ಷಿ ಅಮ್ಮನ್</h3><small>Meenakshi · Madurai</small></div>
-          </article>
-          <article class="temple-card">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Brihadeeswara_Temple_in_thanjavur.jpg" alt="Brihadeeswara Temple in Thanjavur at night" loading="lazy" decoding="async">
-            <div class="temple-info"><span>TAMIL NADU</span><h3>ಬೃಹದೀಶ್ವರ ದೇವಾಲಯ</h3><small>Brihadeeswara · Thanjavur</small></div>
-          </article>
-          <article class="temple-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/KONARK_OR_SUN_TEMPLE.jpg/960px-KONARK_OR_SUN_TEMPLE.jpg" alt="Konark Sun Temple stone architecture in Odisha" loading="lazy" decoding="async">
-            <div class="temple-info"><span>ODISHA</span><h3>ಸೂರ್ಯ ದೇವಾಲಯ</h3><small>Sun Temple · Konark</small></div>
-          </article>
-          <article class="temple-card">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Somnath_Temple_Gujarat.jpg/960px-Somnath_Temple_Gujarat.jpg" alt="Somnath Temple on the coast of Gujarat" loading="lazy" decoding="async">
-            <div class="temple-info"><span>GUJARAT</span><h3>ಸೋಮನಾಥ ದೇವಾಲಯ</h3><small>Somnath · Veraval</small></div>
-          </article>
+        <div class="temple-gallery-toolbar">
+          <div class="temple-gallery-count"><strong id="temple-gallery-count">0</strong><span> PHOTOS LOADED</span></div>
+          <label class="temple-gallery-search" for="temple-gallery-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="temple-gallery-search" type="search" placeholder="Search temple names / ಸ್ಥಳ ಹುಡುಕಿ" aria-label="Search loaded temple photographs" autocomplete="off">
+          </label>
+          <span class="temple-gallery-quality">HIGH-RESOLUTION · INDIVIDUAL PHOTOS</span>
         </div>
-        <p class="section-footnote">Temple photographs are credited in the repository's IMAGE-CREDITS.md.</p>
+        <div class="temple-gallery-grid" id="temple-gallery-grid" aria-live="polite" aria-label="Individual photographs of temples in India">
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+          <div class="temple-gallery-skeleton"></div>
+        </div>
+        <p class="temple-gallery-status" id="temple-gallery-status" role="status">Loading individual temple photographs…</p>
+        <button class="temple-gallery-more" id="temple-gallery-more" type="button">LOAD MORE PHOTOS <span>↓</span></button>
+        <div class="temple-gallery-sentinel" id="temple-gallery-sentinel" aria-hidden="true"></div>
+        <p class="temple-gallery-note">Scroll to keep discovering. Select any photograph to view a larger image, the original file and its photographer/licence details. Photos are fetched in small batches to keep the page fast.</p>
       </div>
     </section>
+
+    <dialog class="temple-lightbox" id="temple-lightbox" aria-labelledby="temple-lightbox-title">
+      <button class="temple-lightbox-close" id="temple-lightbox-close" type="button" aria-label="Close photograph">×</button>
+      <div class="temple-lightbox-image-wrap">
+        <img id="temple-lightbox-image" alt="" decoding="async">
+      </div>
+      <div class="temple-lightbox-info">
+        <h3 id="temple-lightbox-title"></h3>
+        <p id="temple-lightbox-description"></p>
+        <div class="temple-lightbox-credit">
+          <span id="temple-lightbox-artist"></span>
+          <span id="temple-lightbox-license"></span>
+        </div>
+        <div class="temple-lightbox-links">
+          <a id="temple-lightbox-source" href="#" target="_blank" rel="noopener">PHOTOGRAPH & LICENCE DETAILS ↗</a>
+          <a id="temple-lightbox-original" href="#" target="_blank" rel="noopener">OPEN ORIGINAL HD IMAGE ↗</a>
+        </div>
+      </div>
+    </dialog>
 
     <section class="destinations-section" id="destinations">
       <div class="section-wrap">
@@ -245,5 +264,6 @@
     <div class="footer-bottom"><span>© <span id="year"></span> GoBharat Kannada. All rights reserved.</span><a href="./IMAGE-CREDITS.md">Image credits</a><span>Made with ♥ for Bharat</span></div>
   </footer>
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/temple-gallery.js" defer></script>
 </body>
 </html>

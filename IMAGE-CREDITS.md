@@ -18,3 +18,8 @@ This redesign uses the following Wikimedia Commons photographs. Images are loade
 | Channel avatar | [Darshan Thoogudeepa Kannada film actor](https://commons.wikimedia.org/wiki/File:Darshan_Thoogudeepa_kannada_film_actor.jpg) | Dasa darshan | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
 The portrait photographs are used as visual references for the channel's tribute/profile styling only. They do not imply endorsement, sponsorship, or affiliation by the pictured actors.
+
+
+## Temple photo wall
+
+The temple gallery queries Wikimedia Commons category trees at runtime. Each image is a separate Commons file, not a combined montage. The photo viewer displays the file author, licence label and direct Commons file-description page for each photograph. The page requests resized thumbnails for the grid and opens a larger rendition/original only when a visitor selects a photo. See [Quality images of temples in India](https://commons.wikimedia.org/wiki/Category:Quality_images_of_temples_in_India), [Temples in India](https://commons.wikimedia.org/wiki/Category:Temples_in_India), and the linked state/religion subcategories for the source collection.

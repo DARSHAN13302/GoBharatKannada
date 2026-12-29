@@ -21,6 +21,65 @@ const sampleVideos = {
   ]
 };
 
+async function mockCommonsGallery(page) {
+  let nextId = 9000;
+  await page.route("**/w/api.php**", async (route) => {
+    const url = new URL(route.request().url());
+    if (url.searchParams.get("list") === "categorymembers") {
+      const id = nextId++;
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          query: {
+            categorymembers: [
+              { pageid: id, ns: 6, title: "File:Temple Photo " + id + ".jpg" }
+            ]
+          }
+        })
+      });
+      return;
+    }
+    const titles = (url.searchParams.get("titles") || "").split("|").filter(Boolean);
+    const pages = {};
+    titles.forEach((title) => {
+      const match = title.match(/Temple Photo (\d+)/);
+      const id = match ? Number(match[1]) : nextId++;
+      pages[String(id)] = {
+        pageid: id,
+        ns: 6,
+        title,
+        imageinfo: [{
+          url: "https://upload.wikimedia.org/wikipedia/commons/test/temple-" + id + ".jpg",
+          thumburl: "https://upload.wikimedia.org/wikipedia/commons/test/temple-" + id + ".jpg",
+          width: 2400,
+          height: 1600,
+          descriptionurl: "https://commons.wikimedia.org/wiki/File:Temple_Photo_" + id + ".jpg",
+          extmetadata: {
+            ImageDescription: { value: "A photographed temple in India" },
+            Artist: { value: "Test Photographer" },
+            Categories: { value: "Quality images of temples in India" },
+            LicenseShortName: { value: "CC BY-SA 4.0" },
+            LicenseUrl: { value: "https://creativecommons.org/licenses/by-sa/4.0" }
+          }
+        }]
+      };
+    });
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ query: { pages } })
+    });
+  });
+  await page.route("https://upload.wikimedia.org/**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="#777"/></svg>'
+    })
+  );
+}
+
 async function mockVideoFeed(page) {
   await page.route("**/data/videos.json", (route) =>
     route.fulfill({
@@ -95,4 +154,22 @@ test("mobile layout does not create horizontal page overflow", async ({ page }) 
   await mockVideoFeed(page);
   await page.goto("/");
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+
+test("temple gallery loads separate images and opens attribution plus an HD source", async ({ page }) => {
+  await mockCommonsGallery(page);
+  await mockVideoFeed(page);
+  await page.goto("/");
+  const gallery = page.locator("#temple-gallery-grid");
+  await expect.poll(() => gallery.locator(".temple-tile").count()).toBeGreaterThan(0);
+  const firstTile = gallery.locator(".temple-tile").first();
+  await expect(firstTile.locator("img")).toHaveCount(1);
+  await firstTile.click();
+  await expect(page.locator("#temple-lightbox")).toHaveAttribute("open", "");
+  await expect(page.locator("#temple-lightbox-artist")).toContainText("Test Photographer");
+  await expect(page.locator("#temple-lightbox-license")).toContainText("CC BY-SA 4.0");
+  await expect(page.locator("#temple-lightbox-original")).toHaveAttribute("href", /upload\.wikimedia\.org/);
+  await page.locator("#temple-lightbox-close").click();
+  await expect(page.locator("#temple-lightbox")).not.toHaveAttribute("open", "");
 });

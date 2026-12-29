@@ -6,6 +6,7 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf
 const html = read("index.html");
 const css = read("assets/styles.css");
 const app = read("assets/app.js");
+const templeGallery = read("assets/temple-gallery.js");
 const feed = JSON.parse(read("data/videos.json"));
 
 test("homepage contains Kannada language, responsive metadata and a canonical URL", () => {
@@ -45,12 +46,23 @@ test("external links use HTTPS and new tabs are protected", () => {
 test("the India travel sections and their landmark images are present", () => {
   for (const id of ["home", "temples", "destinations", "videos", "live", "about"]) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /Taj_Mahal_in_Morning_Light/);
-  assert.match(html, /Virupaksha_Temple/);
-  assert.match(html, /Meenakshi_Amman/);
-  assert.match(html, /KONARK_OR_SUN_TEMPLE/);
+  assert.match(html, /temple-gallery-grid/);
+  assert.match(html, /temple-lightbox/);
+  assert.match(html, /1920px-Taj_Mahal_in_Morning_Light/);
+  assert.match(html, /temple-gallery\.js/);
   assert.match(html, /Puneeth_Rajkumar/);
   assert.match(html, /Darshan_Thoogudeepa/);
   assert.match(html, /loading="lazy"/);
+});
+
+test("temple archive uses individual lazy-loaded Commons photos and a full-size viewer", () => {
+  assert.match(templeGallery, /cmtype: "file\\|subcat"/);
+  assert.match(templeGallery, /loading = "lazy"/);
+  assert.match(templeGallery, /image\.src = photo\.thumbUrl/);
+  assert.match(templeGallery, /dialogImage\.src = photo\.retinaUrl/);
+  assert.match(templeGallery, /LicenseShortName/);
+  assert.match(html, /connect-src 'self' https:\/\/commons\.wikimedia\.org/);
+  assert.doesNotMatch(html, /<img[^>]+src="[^"]*(contact sheet|collage|montage)/i);
 });
 
 test("the YouTube channel identity and subscription entry point are present", () => {
