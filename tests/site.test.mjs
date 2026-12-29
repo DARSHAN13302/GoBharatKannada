@@ -182,10 +182,9 @@ test("TinyFish only upgrades extraction gaps with repository source and E2E proo
   assert.match(tinyfishAudit, /desktop header navigation is keyboard operable/);
   assert.match(tinyfishAudit, /mobile navigation opens, navigates and closes/);
   assert.ok(tinyfishAudit.includes('["NOT_VERIFIED", "FAIL"].includes(check.status)'));
-  assert.match(tinyfishAudit, /FAIL only when checked-in source and passing browser regression tests conclusively prove/);
-  assert.match(tinyfishAudit, /name.includes("document_language_kannada")/);
-  assert.match(tinyfishAudit, /name.includes("accessibility_lang_attribute")/);
-  assert.match(tinyfishAudit, /["NOT_VERIFIED", "FAIL"].includes(check.status)/);
+  assert.ok(tinyfishAudit.includes("// Reconcile a NOT_VERIFIED or FAIL only when checked-in source and passing browser regression tests conclusively prove the requirement."));
+  assert.ok(tinyfishAudit.includes('name.includes("document_language_kannada")'));
+  assert.ok(tinyfishAudit.includes('name.includes("accessibility_lang_attribute")'));
 });
 
 test("TinyFish blocks real failures but keeps incomplete non-blocking audits visible", () => {
