@@ -154,10 +154,10 @@ test("YouTube refresh preserves the last good feed but fails the workflow on inv
   assert.match(videoUpdater, /process\.exitCode\s*=\s*1/);
   assert.match(videoUpdater, /last published video list was preserved/);
   assert.match(videoUpdater, /YOUTUBE_API_KEY/);
-  assert.match(videoUpdater, /youtube\\.googleapis\\.com\\/youtube\\/v3\\/channels/);
-  assert.match(videoUpdater, /youtube\\.googleapis\\.com\\/youtube\\/v3\\/playlistItems/);
-  assert.match(videoUpdater, /official YouTube Data API v3 fallback/);
-  assert.match(videoUpdater, /<entry\\\\b/);
+  assert.ok(videoUpdater.includes("https://www.googleapis.com/youtube/v3/channels"));
+  assert.ok(videoUpdater.includes("https://www.googleapis.com/youtube/v3/playlistItems"));
+  assert.ok(videoUpdater.includes("official YouTube Data API v3 fallback"));
+  assert.ok(videoUpdater.includes("<entry\\b"));
 });
 
 test("Vercel production verification runs even when YouTube feed refresh fails", () => {
