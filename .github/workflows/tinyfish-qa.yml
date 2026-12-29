@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: tinyfish-browser-audit
+  group: tinyfish-browser-audit-${{ github.event.workflow_run.id || github.run_id }}
   cancel-in-progress: false
 
 jobs:
