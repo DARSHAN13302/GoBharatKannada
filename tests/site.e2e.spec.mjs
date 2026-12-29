@@ -127,10 +127,10 @@ test("video search filters results and treats remote titles as plain text", asyn
   await expect(page.locator("#video-grid article img")).toHaveCount(2);
   await expect(page.locator("#video-grid article").nth(1).locator("h3 img")).toHaveCount(0);
 
-  await page.getByRole("searchbox").fill("Hampi");
+  await page.locator("#video-search").fill("Hampi");
   await expect(page.locator("#video-grid .video-card")).toHaveCount(1);
   await expect(page.locator("#video-grid .video-card h3")).toContainText("Hampi");
-  await page.getByRole("searchbox").fill("no matching title");
+  await page.locator("#video-search").fill("no matching title");
   await expect(page.locator("#video-grid")).toBeHidden();
   await expect(page.locator("#empty-state")).toBeVisible();
 });
