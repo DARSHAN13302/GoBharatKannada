@@ -44,14 +44,15 @@ test("external links use HTTPS and new tabs are protected", () => {
 });
 
 test("the India travel sections and their landmark images are present", () => {
-  for (const id of ["home", "temples", "destinations", "videos", "live", "about"]) assert.match(html, new RegExp(`id="${id}"`));
+  for (const id of ["home", "temples", "vedas", "videos", "live", "about", "contact"]) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /Taj_Mahal_in_Morning_Light/);
   assert.match(html, /temple-gallery-grid/);
   assert.match(html, /temple-lightbox/);
   assert.match(html, /1920px-Taj_Mahal_in_Morning_Light/);
   assert.match(html, /temple-gallery\.js/);
-  assert.match(html, /Puneeth_Rajkumar/);
-  assert.match(html, /Darshan_Thoogudeepa/);
+  assert.match(html, /darshan-user-channel-avatar\.webp/);
+  assert.doesNotMatch(html, /Puneeth_Rajkumar|Darshan_Thoogudeepa|House_Boat|Pangongtso|Jaipur_hawa_mahal/);
+  assert.doesNotMatch(html, /id="destinations"|destinations-section/);
   assert.match(html, /loading="lazy"/);
 });
 
@@ -107,6 +108,6 @@ test("the website is focused on temples, Vedas and contact rather than the trave
   assert.match(html, /id="vedas"/);
   assert.match(html, /id="contact"/);
   assert.doesNotMatch(html, /id="destinations"|destinations-section|Mountains, palaces, rivers and coastlines/);
-  assert.match(html, /darshan-user-channel-avatar\\.webp/);
+  assert.match(html, /darshan-user-channel-avatar\.webp/);
   assert.doesNotMatch(html, /Puneeth_Rajkumar|House_Boat|Pangongtso|Jaipur_hawa_mahal/);
 });
