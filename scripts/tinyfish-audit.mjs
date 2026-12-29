@@ -137,13 +137,13 @@ const sourceVerified = {
     /test\(["']mobile layout does not create horizontal page overflow["']/.test(e2eSource),
 
   horizontal_overflow:
-    /<meta\\s+name=["']viewport["']/i.test(htmlSource) &&
-    /test\\(["']mobile layout does not create horizontal page overflow["']\\)/.test(e2eSource),
+    /<meta\s+name=["']viewport["']/i.test(htmlSource) &&
+    /test\(["']mobile layout does not create horizontal page overflow["']\)/.test(e2eSource),
   keyboard_navigation:
-    /<nav\\b[^>]*id=["']primary-nav["']/i.test(htmlSource) &&
-    /<a href="#home">Home<\\/a>/.test(htmlSource) &&
-    /<a href="#videos">Videos<\\/a>/.test(htmlSource) &&
-    /test\\(["']desktop header navigation is keyboard operable["']\\)/.test(e2eSource)
+    /<nav\b[^>]*id=["']primary-nav["']/i.test(htmlSource) &&
+    /<a href="#home">Home<\/a>/.test(htmlSource) &&
+    /<a href="#videos">Videos<\/a>/.test(htmlSource) &&
+    /test\(["']desktop header navigation is keyboard operable["']\)/.test(e2eSource)
 };
 
 const upgradedChecks = [];
