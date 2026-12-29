@@ -31,8 +31,11 @@ jobs:
           node-version: 24
 
       - name: Refresh the public YouTube channel feed
+        id: youtube_refresh
+        continue-on-error: true
         env:
           YOUTUBE_CHANNEL_ID: UCbm61Ud8x5s-zqD_wPq0eyg
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: node scripts/update-videos.mjs
 
       - name: Validate source and build the production artifact
@@ -40,6 +43,7 @@ jobs:
 
       - name: Commit the feed only when uploads change
         id: content
+        if: steps.youtube_refresh.outcome == 'success'
         run: |
           set -euo pipefail
           if git diff --quiet -- data/videos.json; then
@@ -58,9 +62,10 @@ jobs:
           echo "Expected Vercel deployment commit: $expected_commit"
 
       - name: Verify Vercel production commit, content, and assets
+        if: always()
         env:
           SITE_URL: https://go-bharat-kannada.vercel.app
-          EXPECTED_COMMIT: ${{ steps.content.outputs.commit }}
+          EXPECTED_COMMIT: ${{ steps.content.outputs.commit || github.sha }}
         run: |
           set -euo pipefail
           verified=false
@@ -103,3 +108,14 @@ jobs:
             console.log("Verified production commit:", build.commit);
             console.log("Verified public YouTube uploads:", feed.videos.length);
           '
+
+      - name: Report YouTube feed refresh result
+        if: always()
+        env:
+          FEED_REFRESH_OUTCOME: ${{ steps.youtube_refresh.outcome }}
+        run: |
+          if [ "$FEED_REFRESH_OUTCOME" != "success" ]; then
+            echo "::error::YouTube feed refresh failed. Production verification was still executed, and the last known-good video feed was preserved."
+            exit 1
+          fi
+          echo "YouTube feed refresh completed successfully."
