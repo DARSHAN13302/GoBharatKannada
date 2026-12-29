@@ -139,6 +139,8 @@ test("four Veda cards are accessible, expandable and bilingual", () => {
 
 
 test("YouTube refresh preserves the last good feed but fails the workflow on invalid or unavailable data", () => {
+  assert.match(videoUpdater, /MAX_FEED_ATTEMPTS\s*=\s*3/);
+  assert.match(videoUpdater, /RETRYABLE_HTTP_STATUSES/);
   assert.match(videoUpdater, /YouTube feed returned zero valid videos/);
   assert.match(videoUpdater, /unexpected channel/);
   assert.match(videoUpdater, /duplicate video IDs/);

@@ -4,6 +4,48 @@ import { dirname } from "node:path";
 const channelId = process.env.YOUTUBE_CHANNEL_ID || "UCbm61Ud8x5s-zqD_wPq0eyg";
 const outputPath = new URL("../data/videos.json", import.meta.url);
 const feedUrl = "https://www.youtube.com/feeds/videos.xml?channel_id=" + encodeURIComponent(channelId);
+const MAX_FEED_ATTEMPTS = 3;
+const RETRYABLE_HTTP_STATUSES = new Set([408, 425, 429, 500, 502, 503, 504]);
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function fetchFeed() {
+  let lastError;
+
+  for (let attempt = 1; attempt <= MAX_FEED_ATTEMPTS; attempt += 1) {
+    try {
+      const response = await fetch(feedUrl, {
+        headers: { "user-agent": "GoBharatKannada-Website/1.0 (+GitHub Actions)" },
+        signal: AbortSignal.timeout(20000),
+      });
+
+      if (response.ok) return response;
+
+      const error = new Error("YouTube RSS returned HTTP " + response.status);
+      if (!RETRYABLE_HTTP_STATUSES.has(response.status)) throw error;
+      lastError = error;
+    } catch (error) {
+      const transientNetworkError =
+        error instanceof TypeError ||
+        error?.name === "TimeoutError" ||
+        error?.name === "AbortError";
+
+      if (!transientNetworkError || attempt === MAX_FEED_ATTEMPTS) throw error;
+      lastError = error;
+    }
+
+    if (attempt < MAX_FEED_ATTEMPTS) {
+      const delayMs = attempt * 2000;
+      console.warn(
+        "Temporary YouTube RSS failure (" + (lastError?.message || "network error") +
+        "). Retrying in " + delayMs + " ms (" + attempt + "/" + MAX_FEED_ATTEMPTS + ")."
+      );
+      await sleep(delayMs);
+    }
+  }
+
+  throw lastError || new Error("YouTube RSS failed after all retry attempts.");
+}
 
 function decodeXml(value = "") {
   return value
@@ -50,11 +92,7 @@ async function main() {
   }
 
   const previous = await readExisting();
-  const response = await fetch(feedUrl, {
-    headers: { "user-agent": "GoBharatKannada-Website/1.0 (+GitHub Actions)" },
-    signal: AbortSignal.timeout(20000),
-  });
-  if (!response.ok) throw new Error("YouTube RSS returned HTTP " + response.status);
+  const response = await fetchFeed();
 
   const xml = await response.text();
   if (!xml.includes("<feed") || !xml.includes("youtube.com")) {

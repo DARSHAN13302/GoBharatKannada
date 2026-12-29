@@ -29,7 +29,7 @@ The production build is configured by `vercel.json` and `scripts/build-site.mjs`
 
 The workflow runs `scripts/update-videos.mjs` against the public YouTube Atom feed for channel ID `UCbm61Ud8x5s-zqD_wPq0eyg`. The script writes up to 15 recent uploads to `data/videos.json`; the website renders those entries in the browser. The six-hour workflow commits `data/videos.json` only when the list of uploads changes. Vercel then rebuilds from that Git commit automatically. The workflow verifies `/build-info.json`, the production feed, and the site's public assets before it passes. You can start it manually from **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
-If YouTube temporarily makes the feed unavailable, or returns an empty, malformed, duplicate or wrong-channel feed, the script preserves the last known-good `data/videos.json` file and exits with a non-zero status. GitHub Actions therefore marks the refresh job as **failed** and sends a visible failure notification instead of silently appearing green. After YouTube recovers, rerun **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
+The feed fetch retries temporary network errors and HTTP 408, 425, 429, 500, 502, 503 or 504 responses up to three attempts with a short backoff. If all attempts fail, or YouTube returns an empty, malformed, duplicate or wrong-channel feed, the script preserves the last known-good `data/videos.json` file and exits with a non-zero status. GitHub Actions marks the refresh job as **failed** rather than silently appearing green. After YouTube recovers, rerun **Actions → Refresh YouTube feed and verify Vercel production → Run workflow**.
 
 ## YouTube publishing
 
