@@ -1,0 +1,72 @@
+name: GoBharat Kannada - AI creator content agents
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "One specific India/Karnataka topic for the next video"
+        required: true
+        type: string
+      format:
+        description: "Target content format"
+        required: true
+        type: choice
+        options:
+          - short
+          - standard
+        default: standard
+      target_duration_seconds:
+        description: "Target spoken duration in seconds (20-600)"
+        required: true
+        type: number
+        default: 180
+      audience:
+        description: "Primary viewer group"
+        required: true
+        type: string
+        default: "Kannada-speaking viewers in Karnataka and the Kannada diaspora"
+      source_urls:
+        description: "One HTTPS source URL per line. Prefer authoritative sources."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: creator-content-agents
+  cancel-in-progress: false
+
+jobs:
+  create-content-package:
+    name: Run strategist, researcher, scriptwriter, packager and editor agents
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Generate bilingual creator package
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+          FORMAT: ${{ inputs.format }}
+          TARGET_DURATION_SECONDS: ${{ inputs.target_duration_seconds }}
+          AUDIENCE: ${{ inputs.audience }}
+          SOURCE_URLS: ${{ inputs.source_urls }}
+        run: node scripts/creator-content-agents.mjs
+
+      - name: Upload draft package
+        if: always() && hashFiles('creator-package.md', 'creator-package.json') != ''
+        uses: actions/upload-artifact@v6
+        with:
+          name: gobharat-kannada-creator-package
+          path: |
+            creator-package.md
+            creator-package.json
+          retention-days: 14
