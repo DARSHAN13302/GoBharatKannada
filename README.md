@@ -85,6 +85,10 @@ node scripts/update-videos.mjs
 └── sitemap.xml
 ```
 
+## AI-assisted video production
+
+A manual AI creator workflow is available in [docs/CREATOR-CONTENT-AGENTS.md](docs/CREATOR-CONTENT-AGENTS.md). It creates a research evidence ledger, Kannada-first spoken script, YouTube title/description/tags, thumbnail briefs and an editorial review as downloadable draft artifacts. It does not publish videos or change channel settings.
+
 ## Engineering quality gates and operations
 
 The repository now includes repeatable development, test, security and operations workflows:
